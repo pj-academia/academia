@@ -6,6 +6,7 @@ from ai.learning_path.service import (
     LearnerSnapshot,
     PracticeEvidence,
     build_daily_mission,
+    record_mission_result,
 )
 
 
@@ -80,6 +81,54 @@ class DailyMissionTests(unittest.TestCase):
         self.assertEqual(mission.minutes, 6)
         self.assertEqual(mission.topic, "tu punto de partida")
         self.assertEqual(mission.mission_id, "2026-11-28:start:placement")
+
+    def test_completed_mission_becomes_evidence_for_the_next_recommendation(self):
+        snapshot = LearnerSnapshot(
+            estimated_level="A2",
+            current_streak_days=2,
+            evidence=(
+                self.evidence("past simple", "grammar", 3, 5, date(2026, 11, 27)),
+                self.evidence("travel vocabulary", "vocabulary", 9, 10, date(2026, 11, 14)),
+            ),
+        )
+        first_mission = build_daily_mission(snapshot, self.TODAY)
+
+        updated_snapshot = record_mission_result(
+            snapshot,
+            first_mission,
+            correct_answers=5,
+            total_answers=5,
+            completed_at=self.TODAY,
+        )
+        next_mission = build_daily_mission(updated_snapshot, date(2026, 11, 29))
+
+        self.assertEqual(first_mission.topic, "past simple")
+        self.assertEqual(len(snapshot.evidence), 2)
+        self.assertEqual(len(updated_snapshot.evidence), 3)
+        self.assertEqual(updated_snapshot.current_streak_days, 2)
+        self.assertEqual(next_mission.topic, "travel vocabulary")
+
+    def test_rejects_results_for_a_different_level_or_invalid_counts(self):
+        snapshot = LearnerSnapshot("A2", 0, ())
+        wrong_level_mission = build_daily_mission(LearnerSnapshot("B1", 0, ()), self.TODAY)
+        valid_mission = build_daily_mission(snapshot, self.TODAY)
+
+        with self.assertRaises(LearningPathError):
+            record_mission_result(
+                snapshot,
+                wrong_level_mission,
+                correct_answers=1,
+                total_answers=1,
+                completed_at=self.TODAY,
+            )
+        with self.assertRaises(LearningPathError):
+            record_mission_result(
+                snapshot,
+                valid_mission,
+                correct_answers=2,
+                total_answers=1,
+                completed_at=self.TODAY,
+            )
 
     def test_rejects_invalid_evidence_and_snapshot(self):
         with self.assertRaises(LearningPathError):

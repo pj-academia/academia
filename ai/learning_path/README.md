@@ -29,6 +29,8 @@ clientes que gestionen formación.
    practicarse para favorecer el repaso espaciado.
 4. Para quien no tiene evidencia, se propone una micro-misión inicial que
    alimenta el diagnóstico.
+5. Al completar una misión, su resultado se añade como evidencia y la
+   recomendación posterior se recalcula.
 
 Las reglas son deterministas, acotadas y se pueden cambiar mediante pull
 request. El backend deberá validar el usuario autenticado y proporcionar solo
@@ -40,6 +42,8 @@ Desde la raíz del repositorio:
 
 ```powershell
 python -m unittest ai.learning_path.test_service -v
+python -m unittest ai.learning_path.test_demo -v
+python -m ai.learning_path.demo
 ```
 
 No requiere una API key, red ni créditos.

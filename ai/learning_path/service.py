@@ -66,7 +66,9 @@ class LearnerSnapshot:
     def __post_init__(self) -> None:
         if self.estimated_level not in SUPPORTED_LEVELS:
             raise LearningPathError("El nivel estimado no está admitido.")
-        if isinstance(self.current_streak_days, bool) or not isinstance(self.current_streak_days, int):
+        if isinstance(self.current_streak_days, bool) or not isinstance(
+            self.current_streak_days, int
+        ):
             raise LearningPathError("La racha debe ser un número entero.")
         if self.current_streak_days < 0:
             raise LearningPathError("La racha no puede ser negativa.")
@@ -143,6 +145,40 @@ def build_daily_mission(snapshot: LearnerSnapshot, today: date) -> DailyMission:
     )
 
 
+def record_mission_result(
+    snapshot: LearnerSnapshot,
+    mission: DailyMission,
+    *,
+    correct_answers: int,
+    total_answers: int,
+    completed_at: date,
+) -> LearnerSnapshot:
+    """Añade evidencia de una misión terminada sin alterar el estado original.
+
+    El backend autentica al alumno y persiste el resultado. Esta función solo
+    transforma el estado educativo ya autorizado. La racha se mantiene porque
+    calcularla correctamente requiere el historial de días que posee el
+    backend, no el motor de recomendaciones.
+    """
+    if not isinstance(mission, DailyMission):
+        raise LearningPathError("El resultado debe corresponder a una misión válida.")
+    if mission.level != snapshot.estimated_level:
+        raise LearningPathError("La misión no corresponde al nivel actual del alumno.")
+
+    result = PracticeEvidence(
+        topic=mission.topic,
+        skill=mission.skill,
+        correct_answers=correct_answers,
+        total_answers=total_answers,
+        last_practiced_at=completed_at,
+    )
+    return LearnerSnapshot(
+        estimated_level=snapshot.estimated_level,
+        current_streak_days=snapshot.current_streak_days,
+        evidence=(*snapshot.evidence, result),
+    )
+
+
 def _aggregate(evidence: tuple[PracticeEvidence, ...]) -> tuple[_TopicAggregate, ...]:
     grouped: dict[tuple[str, str], list[PracticeEvidence]] = defaultdict(list)
     for item in evidence:
@@ -172,7 +208,10 @@ def _priority(candidate: _TopicAggregate, today: date) -> tuple[float, int, str,
 
 def _reason_for(candidate: _TopicAggregate, days_since_practice: int) -> str:
     if candidate.accuracy < 0.7:
-        return "Es el punto que más conviene reforzar: tus últimos intentos muestran margen de mejora."
+        return (
+            "Es el punto que más conviene reforzar: tus últimos intentos "
+            "muestran margen de mejora."
+        )
     if days_since_practice >= 7:
         return "Lo recuperamos ahora para consolidarlo antes de que se enfríe."
     return "Lo practicamos de nuevo para afianzar lo que ya estás construyendo."
@@ -190,7 +229,11 @@ def _first_mission(level: str, today: date) -> DailyMission:
         steps=(
             MissionStep("warm_up", 1, "Lee un ejemplo y elige la opción que te suene más natural."),
             MissionStep("challenge", 3, "Responde tres retos cortos de inglés sin mirar pistas."),
-            MissionStep("reflect", 2, "Revisa la explicación y marca qué quieres practicar primero."),
+            MissionStep(
+                "reflect",
+                2,
+                "Revisa la explicación y marca qué quieres practicar primero.",
+            ),
         ),
         completion_message_es="Has creado el punto de partida de tu ruta personalizada.",
     )
@@ -201,12 +244,19 @@ def _steps_for(topic: str, skill: str) -> tuple[MissionStep, ...]:
         "grammar": f"Resuelve tres frases cortas sobre {topic} y explica una de tus decisiones.",
         "vocabulary": f"Recupera palabras de {topic} y úsalas en una frase propia.",
         "comprehension": f"Lee un texto breve de {topic} y encuentra la idea clave.",
-        "writing": f"Escribe dos frases sobre {topic}; después mejora una con la sugerencia del tutor.",
+        "writing": (
+            f"Escribe dos frases sobre {topic}; después mejora una con la sugerencia "
+            "del tutor."
+        ),
     }[skill]
     return (
         MissionStep("warm_up", 1, f"Recuerda sin pistas una regla o ejemplo sobre {topic}."),
         MissionStep("challenge", 4, practice_instruction),
-        MissionStep("reflect", 2, "Compara tu respuesta con la explicación y guarda una idea clave."),
+        MissionStep(
+            "reflect",
+            2,
+            "Compara tu respuesta con la explicación y guarda una idea clave.",
+        ),
     )
 
 
