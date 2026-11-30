@@ -1,0 +1,108 @@
+# Dependabot: weekly dependency updates, grouped so each ecosystem opens at most one PR per week.
+# Every PR goes through the same CI as any other change. Titles follow Conventional Commits
+# ("chore(deps): ...") so they pass the PR title check.
+version: 2
+
+updates:
+  # Backend Python dependencies (pyproject.toml + uv.lock).
+  - package-ecosystem: "uv"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Madrid"
+    cooldown:
+      default-days: 5 # skip releases younger than 5 days (most broken releases are pulled by then)
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      backend-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # Frontend (package.json + pnpm-lock.yaml; pnpm is handled by the npm ecosystem).
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Madrid"
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      frontend-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # AI modules (requirements-chroma.txt).
+  # The chromadb client must match the chromadb/chroma image in docker-compose.yml:
+  # when this PR bumps one, bump the other in the same PR before merging.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Madrid"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # Actions used in .github/workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Madrid"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Base images of the application Dockerfiles.
+  - package-ecosystem: "docker"
+    directories: ["/backend", "/frontend"]
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Madrid"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    ignore:
+      # Python 3.12 and Node 22 LTS are fixed project decisions (see docs).
+      - dependency-name: "python"
+        versions: [">=3.13"]
+      - dependency-name: "node"
+        versions: [">=23"]
+
+  # Infrastructure images in docker-compose.yml (Postgres, ChromaDB, Prometheus, Grafana).
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Madrid"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    ignore:
+      # Major versions (e.g. Postgres 18 -> 19) need a data migration: upgrade them by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
