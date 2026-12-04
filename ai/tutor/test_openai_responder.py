@@ -63,7 +63,7 @@ def valid_request():
         "instructions": "Tutor rules",
         "input": [{"role": "user", "content": "Hello"}],
         "store": False,
-        "metadata": {"prompt_version": "tutor-system-v1"},
+        "metadata": {"prompt_version": "tutor-system-v2"},
     }
 
 
