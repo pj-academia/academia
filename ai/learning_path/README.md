@@ -32,6 +32,23 @@ clientes que gestionen formación.
 5. Al completar una misión, su resultado se añade como evidencia y la
    recomendación posterior se recalcula.
 
+## Reto corregible
+
+`content/daily-exercises-v1.json` contiene preguntas originales para el primer
+recorrido. `practice.py` selecciona tres por tema, destreza y nivel; el
+contrato `public_activity` incluye solo enunciados y opciones. La clave y la
+explicación aparecen en `evaluate_answers` después de que llegue la entrega.
+
+Para probar el recorrido de consola:
+
+```powershell
+python -m ai.learning_path.practice_demo
+```
+
+Esta demo utiliza respuestas guionizadas localmente para mostrar puntuación,
+feedback y la siguiente misión; no llama a OpenAI ni representa aún una sesión
+de usuario autenticada. El backend debe guardar la clave y corregir en servidor.
+
 Las reglas son deterministas, acotadas y se pueden cambiar mediante pull
 request. El backend deberá validar el usuario autenticado y proporcionar solo
 su evidencia autorizada; el módulo no decide permisos ni persiste datos.
@@ -44,6 +61,7 @@ Desde la raíz del repositorio:
 python -m unittest ai.learning_path.test_service -v
 python -m unittest ai.learning_path.test_demo -v
 python -m ai.learning_path.demo
+python -m ai.learning_path.practice_demo
 ```
 
 No requiere una API key, red ni créditos.

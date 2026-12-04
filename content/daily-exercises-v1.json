@@ -1,0 +1,276 @@
+{
+  "version": "v1",
+  "purpose": "Original short exercises used by daily English practice missions.",
+  "items": [
+    {
+      "id": "START-A1-01",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "A1",
+      "question": "Read: 'The café opens at nine.' When can you get a coffee?",
+      "options": ["At 8:00", "At 9:00", "At 10:00", "At 7:00"],
+      "correct_option": 1,
+      "explanation_es": "El texto indica que la cafetería abre a las nueve."
+    },
+    {
+      "id": "START-A1-02",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "A1",
+      "question": "Read: 'Sam has a blue bike.' What colour is Sam's bike?",
+      "options": ["Green", "Black", "Blue", "Red"],
+      "correct_option": 2,
+      "explanation_es": "La frase dice literalmente que la bicicleta de Sam es azul."
+    },
+    {
+      "id": "START-A1-03",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "A1",
+      "question": "Read: 'Anna works in a hospital.' Where does Anna work?",
+      "options": ["In a school", "In a hospital", "In a hotel", "In a shop"],
+      "correct_option": 1,
+      "explanation_es": "Anna trabaja en un hospital."
+    },
+    {
+      "id": "START-A2-01",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "A2",
+      "question": "Read: 'The 10:15 train is delayed by twenty minutes.' When will it leave?",
+      "options": ["10:15", "10:25", "10:35", "10:45"],
+      "correct_option": 2,
+      "explanation_es": "Veinte minutos después de las 10:15 son las 10:35."
+    },
+    {
+      "id": "START-A2-02",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "A2",
+      "question": "Read: 'Please leave your key at reception before you check out.' What should the guest do?",
+      "options": ["Keep the key", "Leave the key at reception", "Call the manager", "Wait in the room"],
+      "correct_option": 1,
+      "explanation_es": "El mensaje pide dejar la llave en recepción antes de salir."
+    },
+    {
+      "id": "START-A2-03",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "A2",
+      "question": "Read: 'Mia usually walks to work, but today she is taking the bus because it is raining.' Why is Mia taking the bus?",
+      "options": ["She is late", "Her car is broken", "It is raining", "She dislikes walking"],
+      "correct_option": 2,
+      "explanation_es": "El texto relaciona el autobús de hoy con la lluvia."
+    },
+    {
+      "id": "START-B1-01",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "B1",
+      "question": "Read: 'Although the forecast promised sunshine, the outdoor concert moved inside after a storm began.' Why did the concert move indoors?",
+      "options": ["The audience requested it", "A storm started", "The venue was too small", "The forecast changed"],
+      "correct_option": 1,
+      "explanation_es": "La tormenta obligó a trasladar el concierto al interior."
+    },
+    {
+      "id": "START-B1-02",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "B1",
+      "question": "Read: 'Nora had already sent the report, so she used the meeting to answer questions instead.' What did Nora do during the meeting?",
+      "options": ["She wrote the report", "She answered questions", "She cancelled the meeting", "She sent another report"],
+      "correct_option": 1,
+      "explanation_es": "Como el informe ya estaba enviado, Nora respondió preguntas."
+    },
+    {
+      "id": "START-B1-03",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "B1",
+      "question": "Read: 'The library extended its evening hours after students said they needed a quieter place to study.' What was the main reason for the change?",
+      "options": ["The library had fewer books", "Students needed a quiet place to study", "The staff requested shorter shifts", "The building was renovated"],
+      "correct_option": 1,
+      "explanation_es": "El horario se amplió para que el alumnado pudiera estudiar más tiempo."
+    },
+    {
+      "id": "START-B2+-01",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "B2+",
+      "question": "Read: 'The council's proposal was welcomed in principle, yet residents questioned whether its timetable allowed enough time for consultation.' What concern did residents raise?",
+      "options": ["The overall aim lacked support", "The consultation period might be too short", "The council had cancelled the proposal", "Residents wanted an earlier announcement"],
+      "correct_option": 1,
+      "explanation_es": "La aceptación general coexistía con dudas sobre el tiempo de consulta."
+    },
+    {
+      "id": "START-B2+-02",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "B2+",
+      "question": "Read: 'Rather than reject the findings outright, the review noted that the sample was too narrow to justify broad conclusions.' What is the review's position?",
+      "options": ["The findings are certainly false", "The findings may not apply widely", "The sample included too many people", "The review supports every conclusion"],
+      "correct_option": 1,
+      "explanation_es": "La revisión cuestiona hasta dónde se pueden generalizar los resultados."
+    },
+    {
+      "id": "START-B2+-03",
+      "topic": "tu punto de partida",
+      "skill": "comprehension",
+      "level": "B2+",
+      "question": "Read: 'The pilot reduced waiting times, though the report cautioned that the improvement coincided with a seasonal fall in demand.' Why is the result treated cautiously?",
+      "options": ["The pilot increased demand", "Another factor may explain part of the improvement", "Waiting times were not measured", "The pilot ended before demand fell"],
+      "correct_option": 1,
+      "explanation_es": "La reducción estacional de la demanda también podría explicar la mejora."
+    },
+    {
+      "id": "PAST-A2-01",
+      "topic": "past simple",
+      "skill": "grammar",
+      "level": "A2",
+      "question": "Yesterday, Maya ___ a train to York.",
+      "options": ["took", "take", "has taken", "taking"],
+      "correct_option": 0,
+      "explanation_es": "Yesterday sitúa la acción en el pasado; el pasado de take es took."
+    },
+    {
+      "id": "PAST-A2-02",
+      "topic": "past simple",
+      "skill": "grammar",
+      "level": "A2",
+      "question": "At eight last night, the museum ___ closed.",
+      "options": ["was", "were", "is", "has"],
+      "correct_option": 0,
+      "explanation_es": "Con the museum usamos was para describir su estado en el pasado."
+    },
+    {
+      "id": "PAST-A2-03",
+      "topic": "past simple",
+      "skill": "grammar",
+      "level": "A2",
+      "question": "We ___ our tickets online before the trip.",
+      "options": ["booked", "book", "booking", "books"],
+      "correct_option": 0,
+      "explanation_es": "La acción está terminada y ocurre antes del viaje: booked."
+    },
+    {
+      "id": "TRAVEL-A2-01",
+      "topic": "travel vocabulary",
+      "skill": "vocabulary",
+      "level": "A2",
+      "question": "You show your boarding pass before you ___ the plane.",
+      "options": ["board", "drive", "park", "borrow"],
+      "correct_option": 0,
+      "explanation_es": "Board the plane significa subir al avión."
+    },
+    {
+      "id": "TRAVEL-A2-02",
+      "topic": "travel vocabulary",
+      "skill": "vocabulary",
+      "level": "A2",
+      "question": "Your suitcase is too heavy, so you need to ___ it.",
+      "options": ["weigh", "wake", "wait", "watch"],
+      "correct_option": 0,
+      "explanation_es": "Weigh significa pesar; en el aeropuerto se pesa el equipaje."
+    },
+    {
+      "id": "TRAVEL-A2-03",
+      "topic": "travel vocabulary",
+      "skill": "vocabulary",
+      "level": "A2",
+      "question": "A one-way ticket is for a journey in ___ direction.",
+      "options": ["one", "two", "last", "next"],
+      "correct_option": 0,
+      "explanation_es": "One-way indica un trayecto en una sola dirección."
+    },
+    {
+      "id": "PERF-B1-01",
+      "topic": "present perfect",
+      "skill": "grammar",
+      "level": "B1",
+      "question": "I ___ this museum twice, but never in winter.",
+      "options": ["have visited", "visited", "visit", "am visiting"],
+      "correct_option": 0,
+      "explanation_es": "Present perfect conecta la experiencia hasta ahora con el presente."
+    },
+    {
+      "id": "PERF-B1-02",
+      "topic": "present perfect",
+      "skill": "grammar",
+      "level": "B1",
+      "question": "She hasn't replied yet. She ___ my message.",
+      "options": ["hasn't seen", "didn't see", "doesn't see", "not see"],
+      "correct_option": 0,
+      "explanation_es": "Yet suele aparecer con present perfect para una acción pendiente hasta ahora."
+    },
+    {
+      "id": "PERF-B1-03",
+      "topic": "present perfect",
+      "skill": "grammar",
+      "level": "B1",
+      "question": "They have lived here ___ 2021.",
+      "options": ["since", "for", "during", "while"],
+      "correct_option": 0,
+      "explanation_es": "Since acompaña al momento en el que comenzó la acción."
+    },
+    {
+      "id": "COND-B1-01",
+      "topic": "conditionals",
+      "skill": "grammar",
+      "level": "B1",
+      "question": "If the train were cheaper, more people ___ it.",
+      "options": ["would use", "used", "will use", "use"],
+      "correct_option": 0,
+      "explanation_es": "La segunda condicional combina If + pasado con would + infinitivo."
+    },
+    {
+      "id": "COND-B1-02",
+      "topic": "conditionals",
+      "skill": "grammar",
+      "level": "B1",
+      "question": "If you ___ your ticket, contact the station staff.",
+      "options": ["lose", "will lose", "would lose", "lost"],
+      "correct_option": 0,
+      "explanation_es": "En la primera condicional, la oración con if usa presente simple."
+    },
+    {
+      "id": "COND-B1-03",
+      "topic": "conditionals",
+      "skill": "grammar",
+      "level": "B1",
+      "question": "Unless we ___ now, we'll miss the bus.",
+      "options": ["leave", "left", "would leave", "will leave"],
+      "correct_option": 0,
+      "explanation_es": "Unless equivale a if not y normalmente va con presente simple en esta condicional."
+    },
+    {
+      "id": "WORK-B1-01",
+      "topic": "work vocabulary",
+      "skill": "vocabulary",
+      "level": "B1",
+      "question": "The team must finish the report by Friday's ___.",
+      "options": ["deadline", "salary", "break", "colleague"],
+      "correct_option": 0,
+      "explanation_es": "Deadline es la fecha límite para entregar una tarea."
+    },
+    {
+      "id": "WORK-B1-02",
+      "topic": "work vocabulary",
+      "skill": "vocabulary",
+      "level": "B1",
+      "question": "I have too much work this week; my ___ is very heavy.",
+      "options": ["workload", "workplace", "workmate", "workshop"],
+      "correct_option": 0,
+      "explanation_es": "Workload es la cantidad de trabajo que una persona tiene."
+    },
+    {
+      "id": "WORK-B1-03",
+      "topic": "work vocabulary",
+      "skill": "vocabulary",
+      "level": "B1",
+      "question": "People who work with you are your ___.",
+      "options": ["colleagues", "customers", "managers", "clients"],
+      "correct_option": 0,
+      "explanation_es": "Colleagues son las personas con las que trabajas."
+    }
+  ]
+}

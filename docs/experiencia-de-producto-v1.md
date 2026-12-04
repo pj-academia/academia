@@ -25,7 +25,9 @@ La motivación debe venir de avances claros, autonomía y feedback útil. No se 
 
 ## Qué ya soporta el núcleo de IA
 
-El módulo [`ai/learning_path/`](../ai/learning_path/) implementa la parte determinista de esta promesa. Recibe resultados agregados por tema, destreza y fecha; prioriza primero una dificultad de precisión y después el repaso espaciado. Devuelve una misión con tres pasos, duración, tema y explicación.
+El módulo [`ai/learning_path/`](../ai/learning_path/) implementa la parte determinista de esta promesa. Recibe resultados agregados por tema, destreza y fecha; prioriza primero una dificultad de precisión y después el repaso espaciado. Devuelve una misión con tres pasos, duración, tema y explicación. El banco original añade tres preguntas corregibles para el punto de partida A1–B2+, pasado simple, present perfect, condicionales y vocabulario de viajes o trabajo.
+
+El contrato público entrega el enunciado y opciones con orden de opciones variable por misión. La clave y la explicación se quedan en servidor hasta recibir la entrega. La demostración local recorre preguntas, corrección, feedback y elección de la siguiente misión.
 
 No llama a OpenAI, no persiste datos y no conoce identidades. Esto permite probar la regla sin coste y hace que la posterior API conserve el control de autorización y almacenamiento. Los tests cubren alumno nuevo, prioridades por dificultad, repaso espaciado, agregación y entradas inválidas.
 
