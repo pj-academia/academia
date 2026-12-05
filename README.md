@@ -72,6 +72,8 @@ docs/        Decisiones, plan y ADRs
 
 `ai/` contiene el test diagnóstico de inglés, los prompts, el proveedor de embeddings, la recuperación de memorias, la preparación de turnos del tutor y el registro de evaluación. La [guía de memoria](ai/memory/README.md) incluye el contrato del servicio y una demo local con Chroma real y vectores simulados; la [guía del tutor](ai/tutor/README.md) documenta la petición y respuesta de OpenAI mediante clientes simulados.
 
+La [experiencia de producto v1](docs/experiencia-de-producto-v1.md) describe el recorrido de misión diaria personalizable. Su núcleo determinista está en [`ai/learning_path/`](ai/learning_path/) y no usa API key ni créditos.
+
 Desde la raíz, en un entorno separado del backend:
 
 ```powershell

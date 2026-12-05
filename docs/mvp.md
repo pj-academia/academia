@@ -8,8 +8,8 @@ Persona hispanohablante que quiere mejorar su inglés y necesita una práctica a
 
 1. El alumno crea una cuenta.
 2. Realiza una prueba inicial breve de nivel.
-3. El sistema estima un nivel inicial y propone un punto de partida.
-4. El alumno conversa o responde un ejercicio.
+3. El sistema estima un nivel inicial y propone una misión diaria breve y explicable.
+4. El alumno conversa o responde un ejercicio dentro de esa misión.
 5. El sistema guarda errores y preferencias educativas relevantes.
 6. En una nueva sesión, recupera solo las memorias pertinentes y adapta la explicación.
 7. El alumno consulta o elimina una memoria.
@@ -19,6 +19,7 @@ Persona hispanohablante que quiere mejorar su inglés y necesita una práctica a
 
 - Estimación inicial A1, A2, B1 o B2+; no es una certificación oficial.
 - Prueba diagnóstica inicial de 12 preguntas de gramática, vocabulario y comprensión.
+- Misión diaria de 6-7 minutos, priorizada por dificultad y repaso espaciado.
 - Chat y ejercicios de inglés.
 - Memoria semántica, episódica, de preferencias y de progreso.
 - Recuperación semántica limitada al propietario de los datos.
@@ -44,3 +45,4 @@ Persona hispanohablante que quiere mejorar su inglés y necesita una práctica a
 | AC-06 | El alumno puede eliminar una memoria y esta deja de recuperarse. |
 | AC-07 | Un ejercicio y su resultado actualizan el progreso con evidencia trazable. |
 | AC-08 | El entorno se levanta siguiendo instrucciones reproducibles y las pruebas críticas pasan. |
+| AC-09 | La misión diaria muestra el tema, el motivo de la recomendación y pasos breves adaptados a la evidencia del alumno. |

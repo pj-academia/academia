@@ -5,6 +5,7 @@ from dataclasses import replace
 from unittest.mock import Mock
 
 from ai.evaluation.tutor_record import build_tutor_evaluation_record
+from ai.learning_path.service import DailyMission, MissionStep
 from ai.memory.service import MemoryContext, MemoryContextItem
 from ai.tutor import TutorReply
 from ai.tutor.service import MemoryContextProvider, TutorTurnService
@@ -53,7 +54,7 @@ class TutorEvaluationRecordTests(unittest.TestCase):
         serialized = record.to_json()
         self.assertEqual(payload["memory_ids"], ["memory-1"])
         self.assertEqual(payload["model"], "configured-chat-model")
-        self.assertEqual(payload["prompt_version"], "tutor-system-v1")
+        self.assertEqual(payload["prompt_version"], "tutor-system-v2")
         self.assertEqual(payload["latency_ms"], 125.5)
         self.assertEqual(
             payload["output_sha256"],
@@ -66,6 +67,48 @@ class TutorEvaluationRecordTests(unittest.TestCase):
             "Can we practise present perfect?",
             "Confunde present perfect y past simple.",
             self.reply.text,
+        ):
+            self.assertNotIn(private_value, serialized)
+
+    def test_record_does_not_retain_daily_mission_content(self):
+        mission = DailyMission(
+            mission_id="internal-mission-id",
+            level="B1",
+            topic="private daily focus",
+            skill="grammar",
+            title_es="Misión privada",
+            reason_es="Un motivo educativo privado.",
+            minutes=7,
+            steps=(MissionStep("challenge", 4, "Instrucción privada."),),
+            completion_message_es="Mensaje privado.",
+        )
+        request = TutorTurnService(
+            self.memory_service,
+            model="configured-chat-model",
+        ).prepare(
+            "Hello",
+            user_id="student-private-id",
+            estimated_level="B1",
+            daily_mission=mission,
+        )
+
+        record = build_tutor_evaluation_record(
+            run_id="run-2026-11-13",
+            case_id="MEM-01",
+            condition="with_memory",
+            request=request,
+            reply=self.reply,
+            latency_ms=125.5,
+        )
+
+        serialized = record.to_json()
+        for private_value in (
+            mission.mission_id,
+            mission.topic,
+            mission.title_es,
+            mission.reason_es,
+            mission.steps[0].instruction_es,
+            mission.completion_message_es,
         ):
             self.assertNotIn(private_value, serialized)
 
