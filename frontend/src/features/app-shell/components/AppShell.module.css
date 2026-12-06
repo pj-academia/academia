@@ -1,0 +1,214 @@
+/* Design tokens for the app. Every screen inside the shell inherits them. */
+.shell {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-sidebar: #f7f7f8;
+  --color-text: #1f2328;
+  --color-text-muted: #5f6670;
+  --color-border: #d9dce1;
+  --color-hover: #ececf0;
+  --color-selected: #e3e4ea;
+  --color-primary: #2f5bd3;
+  --color-primary-hover: #2448ad;
+  --color-on-primary: #ffffff;
+  --color-disabled: #b8bcc4;
+  --color-focus: #2f5bd3;
+  --color-danger: #b42318;
+  --color-student-bubble: #eef1f8;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.5rem;
+  --sidebar-width: 16.25rem;
+
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: light;
+}
+
+.skipLink {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0.75rem 0.5rem;
+  background-color: var(--color-sidebar);
+  border-right: 1px solid var(--color-border);
+}
+
+.brand {
+  padding: 0.25rem 0.75rem;
+  font-weight: 700;
+}
+
+.newChat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.newChat:hover {
+  background-color: var(--color-hover);
+}
+
+.history {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menuButton {
+  display: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background-color: var(--color-hover);
+}
+
+.mission {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 auto;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.mission:hover {
+  background-color: var(--color-hover);
+}
+
+.mission[aria-current="page"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-student-bubble);
+}
+
+.profile {
+  display: flex;
+}
+
+.main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.main:focus {
+  outline: none; /* focus target of the skip link only */
+}
+
+.newChat:focus-visible,
+.menuButton:focus-visible,
+.mission:focus-visible,
+.backdrop:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.backdrop {
+  display: none;
+}
+
+/* Small screens: the sidebar becomes a drawer opened from the top bar. */
+@media (max-width: 767px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: min(var(--sidebar-width), 85vw);
+    transform: translateX(-100%);
+    visibility: hidden; /* keeps the closed drawer out of the tab order */
+    transition:
+      transform 200ms ease,
+      visibility 200ms;
+  }
+
+  .shell[data-sidebar-open="true"] .sidebar {
+    transform: none;
+    visibility: visible;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    border: none;
+    background-color: rgb(0 0 0 / 0.35);
+  }
+
+  .menuButton {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .newChat,
+  .mission {
+    transition: none;
+  }
+}
