@@ -34,7 +34,7 @@ Estos puntos verifican módulos independientes. No significan que el recorrido c
 4. Seleccionar el modelo de OpenAI, acordar presupuesto y configurar la clave solo en el servidor.
 5. Exponer endpoints para prueba inicial, chat, memoria y borrado.
 6. Conectar el frontend y completar el recorrido entre sesiones.
-7. Ejecutar los ocho casos sintéticos con y sin memoria y aplicar la rúbrica humana.
+7. Ejecutar `evaluation/run_tutor_comparison.py` con los ocho casos y aplicar la rúbrica humana a las respuestas emparejadas.
 
 ## Plan y criterio de avance
 
