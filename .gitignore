@@ -32,3 +32,4 @@ Thumbs.db
 # Local AI validation artifacts
 tmp/
 output/
+evaluation/runs/

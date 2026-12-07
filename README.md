@@ -54,6 +54,7 @@ Los hooks formatean y lintean antes de cada commit y validan que el mensaje siga
 | Backend · arquitectura | `backend/` → `uv run lint-imports` |
 | IA · pruebas unitarias e integración Chroma | raíz → `.\.venv\Scripts\python.exe -m unittest discover -s ai -t . -v` |
 | IA · demo local de memoria | raíz → `.\.venv\Scripts\python.exe -m ai.memory.demo` |
+| IA · plan de evaluación sin coste | raíz → `.\.venv\Scripts\python.exe -m evaluation.run_tutor_comparison --dry-run` |
 | Frontend · tests | `frontend/` → `pnpm test` |
 | Frontend · lint, tipos y formato | `frontend/` → `pnpm lint && pnpm typecheck && pnpm format` |
 
@@ -63,7 +64,7 @@ Los hooks formatean y lintean antes de cada commit y validan que el mensaje siga
 backend/     API FastAPI organizada por módulos de dominio (hexagonal en memory y chat)
 frontend/    Next.js organizado por features (container/presentational)
 ai/          Test de nivel, embeddings, memoria, tutor y registros de evaluación
-evaluation/  Casos sintéticos y diseño de la comparación con/sin memoria
+evaluation/  Casos sintéticos, ejecutor de comparación y rúbrica con/sin memoria
 infra/       Configuración de Prometheus y Grafana
 docs/        Decisiones, plan y ADRs
 ```
