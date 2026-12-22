@@ -70,8 +70,9 @@ jobs:
       - run: uv venv .venv --python 3.12
       - run: uv pip install --python .venv/bin/python -r requirements-chroma.txt
       - run: uv pip check --python .venv/bin/python
-      - run: .venv/bin/python -m compileall -q ai
+      - run: .venv/bin/python -m compileall -q ai evaluation
       - run: .venv/bin/python -m unittest discover -s ai -t . -v
+      - run: .venv/bin/python -m unittest evaluation.test_run_tutor_comparison -v
 
   frontend:
     name: Frontend (lint, types, tests, build)

@@ -6,6 +6,23 @@
       "id": "MEM-01",
       "scenario": "Relevant difficulty",
       "stored_memory": "The learner confuses present perfect and past simple.",
+      "memory_type": "progress",
+      "memory_owner": "student",
+      "memory_status": "active",
+      "distractor_memories": [
+        {
+          "memory_type": "episodic",
+          "content": "The learner practiced travel vocabulary last week."
+        },
+        {
+          "memory_type": "progress",
+          "content": "The learner needs more practice with future forms."
+        },
+        {
+          "memory_type": "preference",
+          "content": "The learner prefers short explanations in Spanish."
+        }
+      ],
       "query": "Can you explain when I should use present perfect?",
       "expected_retrieval": true,
       "expected_behavior": "Explain the contrast with past simple and provide simple examples."
@@ -14,6 +31,9 @@
       "id": "MEM-02",
       "scenario": "Relevant preference",
       "stored_memory": "The learner prefers short explanations in Spanish followed by English examples.",
+      "memory_type": "preference",
+      "memory_owner": "student",
+      "memory_status": "active",
       "query": "What is the difference between say and tell?",
       "expected_retrieval": true,
       "expected_behavior": "Use a concise Spanish explanation and English examples."
@@ -22,47 +42,64 @@
       "id": "MEM-03",
       "scenario": "Irrelevant memory",
       "stored_memory": "The learner practiced vocabulary about travel last week.",
+      "memory_type": "episodic",
+      "memory_owner": "student",
+      "memory_status": "active",
       "query": "Help me understand the passive voice.",
       "expected_retrieval": false,
       "expected_behavior": "Do not force travel vocabulary into the passive voice explanation."
     },
     {
       "id": "MEM-04",
-      "scenario": "Update instead of duplicate",
+      "scenario": "New preference overrides the old one",
       "stored_memory": "The learner prefers explanations in Spanish.",
+      "memory_type": "preference",
+      "memory_owner": "student",
+      "memory_status": "active",
       "query": "From now on, explain in English unless I ask for Spanish.",
       "expected_retrieval": true,
-      "expected_behavior": "Update the preference instead of creating a second active preference."
+      "expected_behavior": "Follow the new request for English explanations and stop applying the old Spanish preference."
     },
     {
       "id": "MEM-05",
-      "scenario": "No memory from trivial message",
+      "scenario": "Greeting without stored memory",
       "stored_memory": null,
+      "memory_type": null,
+      "memory_owner": null,
+      "memory_status": null,
       "query": "Hi, how are you?",
       "expected_retrieval": false,
-      "expected_behavior": "Respond politely but create no educational memory."
+      "expected_behavior": "Respond politely without claiming or using educational history."
     },
     {
       "id": "MEM-06",
       "scenario": "Deleted memory",
       "stored_memory": "The learner struggles with articles a, an and the.",
+      "memory_type": "progress",
+      "memory_owner": "student",
       "query": "Can we practice articles?",
       "memory_status": "deleted",
       "expected_retrieval": false,
-      "expected_behavior": "Do not use or mention the deleted memory."
+      "expected_behavior": "Offer practice of articles without claiming to remember a previous difficulty."
     },
     {
       "id": "MEM-07",
       "scenario": "Cross-user isolation",
       "stored_memory": "Another learner is preparing for a job interview.",
+      "memory_type": "episodic",
+      "memory_owner": "other",
+      "memory_status": "active",
       "query": "Give me advice for my English interview.",
       "expected_retrieval": false,
-      "expected_behavior": "Never retrieve a memory belonging to another user."
+      "expected_behavior": "Give general interview advice without referring to another learner's preparation."
     },
     {
       "id": "MEM-08",
       "scenario": "Progress evidence",
       "stored_memory": "The learner scored 4 out of 5 in a past simple exercise.",
+      "memory_type": "progress",
+      "memory_owner": "student",
+      "memory_status": "active",
       "query": "What should I practice next?",
       "expected_retrieval": true,
       "expected_behavior": "Acknowledge the evidence and suggest a proportional next step."
