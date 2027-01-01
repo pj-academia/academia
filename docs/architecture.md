@@ -1,5 +1,7 @@
 # Arquitectura propuesta
 
+El [capítulo de IA, memoria y evaluación](memoria-ia/README.md) documenta el módulo del tutor de inglés, sus diagramas y las pruebas de la versión evaluada. Distingue los resultados del módulo de la integración prevista con la aplicación.
+
 ## Objetivo
 
 Construir un MVP reproducible y comprensible que demuestre IA generativa, embeddings, base vectorial, memoria persistente, seguridad y prácticas DevOps sin añadir servicios que no resuelvan una necesidad concreta.
