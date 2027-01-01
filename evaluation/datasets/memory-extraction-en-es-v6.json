@@ -1,0 +1,189 @@
+{
+  "version": "memory-extraction-en-es-v6",
+  "cases": [
+    {
+      "id": "EN-26",
+      "interaction": "I've been keeping count during our mock auctions. Roughly two out of every five times I mean to bid 'fifty', I say 'fifteen' instead.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "fifteen",
+          "fifty"
+        ]
+      }
+    },
+    {
+      "id": "ES-26",
+      "interaction": "En los juegos de pistas me pasa una de cada cuatro veces que tengo que indicar un giro a la izquierda. Me sale «turn right» en vez de «turn left».",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "turn right",
+          "turn left"
+        ]
+      }
+    },
+    {
+      "id": "EN-27",
+      "interaction": "For the crosswords, could you give me hints in Spanish only from 18 May 2028 onwards? Even if I reply in English, stick to Spanish for the hints.",
+      "existing_memories": [
+        {
+          "memory_id": "hints-en",
+          "memory_type": "preference",
+          "content": "Wants hints for crossword puzzles in English."
+        },
+        {
+          "memory_id": "solutions-en",
+          "memory_type": "preference",
+          "content": "Wants explanations of crossword solutions in English."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "hints-en",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-27",
+      "interaction": "En las entrevistas de práctica, si te contesto en español, hazme igualmente las preguntas de seguimiento en inglés. Quiero que esas preguntas sean exclusivamente en inglés a partir del 12 de marzo de 2028.",
+      "existing_memories": [
+        {
+          "memory_id": "opening-es",
+          "memory_type": "preference",
+          "content": "Prefiere que la pregunta inicial de las entrevistas de práctica sea en español."
+        },
+        {
+          "memory_id": "followup-es",
+          "memory_type": "preference",
+          "content": "Prefiere que las preguntas de seguimiento de las entrevistas de práctica sean en español."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "followup-es",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-28",
+      "interaction": "Let's switch the instructions for our mock debates from Spanish to English on January 6, 2028. From that day on, use English alone for those instructions, even when I answer in Spanish.",
+      "existing_memories": [
+        {
+          "memory_id": "debate-summary-es",
+          "memory_type": "preference",
+          "content": "Quiere recibir en español el resumen final de cada simulacro de debate."
+        },
+        {
+          "memory_id": "debate-instructions-es",
+          "memory_type": "preference",
+          "content": "Quiere recibir en español las instrucciones de los simulacros de debate."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "debate-instructions-es",
+        "content_terms": [
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-28",
+      "interaction": "Hasta ahora me resumías los capítulos del club de lectura en inglés. Desde el 17 de septiembre de 2028 prefiero que me los resumas solo en español, incluso cuando te responda en inglés.",
+      "existing_memories": [
+        {
+          "memory_id": "chapters-en",
+          "memory_type": "preference",
+          "content": "Prefers chapter summaries for the book club in English."
+        },
+        {
+          "memory_id": "characters-en",
+          "memory_type": "preference",
+          "content": "Prefers character profiles for the book club in English."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "chapters-en",
+        "content_terms": [
+          "español"
+        ]
+      }
+    },
+    {
+      "id": "EN-29",
+      "interaction": "Remember the listening task where I had to tick 'ship' or 'sheep' for each clip? I finished it the day before yesterday, early in the afternoon.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "ship",
+          "sheep"
+        ]
+      }
+    },
+    {
+      "id": "ES-29",
+      "interaction": "Lo de reescribir las normas de un camping con «have to» y «mustn't» ya está hecho. Terminé la actividad ayer a primera hora de la mañana.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "have to",
+          "mustn't"
+        ]
+      }
+    },
+    {
+      "id": "EN-30",
+      "interaction": "I'll let you go. Catch you later!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-30",
+      "interaction": "¡Se me va la hora! Lo dejamos aquí. ¡Un abrazo!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

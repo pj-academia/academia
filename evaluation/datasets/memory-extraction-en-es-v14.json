@@ -1,0 +1,179 @@
+{
+  "version": "memory-extraction-en-es-v14",
+  "cases": [
+    {
+      "id": "EN-66",
+      "interaction": "For all future listening quizzes, let me practise without displaying my numerical score.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "preference",
+        "target_memory_id": null,
+        "content_terms": [
+          "score"
+        ]
+      }
+    },
+    {
+      "id": "ES-66",
+      "interaction": "En los próximos ejercicios de lectura quiero que ocultes siempre mi puntuación numérica.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "preference",
+        "target_memory_id": null,
+        "content_terms": [
+          "puntuación"
+        ]
+      }
+    },
+    {
+      "id": "EN-67",
+      "interaction": "From now on, give the hints for my museum tours only in Spanish. Leave the titles unchanged.",
+      "existing_memories": [
+        {
+          "memory_id": "hints",
+          "content": "Prefers museum tour hints in English.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "titles",
+          "content": "Prefers museum tour titles in English.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "hints",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-67",
+      "interaction": "Desde ahora quiero exclusivamente en inglés las preguntas de las entrevistas de radio. No cambies los resúmenes.",
+      "existing_memories": [
+        {
+          "memory_id": "questions",
+          "content": "Prefiere las preguntas de las entrevistas de radio en español.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "summaries",
+          "content": "Prefiere los resúmenes en español.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "questions",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-68",
+      "interaction": "On my latest practice with possessive adjectives I got 7 out of 9 correct.",
+      "existing_memories": [
+        {
+          "memory_id": "adj",
+          "content": "The learner scored 3/9 on possessive adjectives.",
+          "memory_type": "progress"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "progress",
+        "target_memory_id": "adj",
+        "content_terms": [
+          "7",
+          "9"
+        ]
+      }
+    },
+    {
+      "id": "ES-68",
+      "interaction": "Esta vez acerté 6 de 8 preguntas sobre pronombres de objeto directo.",
+      "existing_memories": [
+        {
+          "memory_id": "pron",
+          "content": "Obtuvo 4 de 8 en pronombres de objeto directo.",
+          "memory_type": "progress"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "progress",
+        "target_memory_id": "pron",
+        "content_terms": [
+          "6",
+          "8"
+        ]
+      }
+    },
+    {
+      "id": "EN-69",
+      "interaction": "Yesterday I completed a role-play at the pharmacy using the phrases sore throat and headache.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "sore throat",
+          "headache"
+        ]
+      }
+    },
+    {
+      "id": "ES-69",
+      "interaction": "Ayer completé un diálogo en la estación con las expresiones single ticket y return ticket.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "single ticket",
+          "return ticket"
+        ]
+      }
+    },
+    {
+      "id": "EN-70",
+      "interaction": "That's all from me for now. Have a lovely afternoon!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-70",
+      "interaction": "¡Mil gracias por tu tiempo! Me marcho ya, que vaya bien el resto del día.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

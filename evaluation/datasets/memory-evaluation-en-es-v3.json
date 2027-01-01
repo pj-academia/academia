@@ -1,0 +1,115 @@
+{
+  "version": "memory-evaluation-en-es-v3",
+  "cases": [
+    {
+      "id": "EN-06",
+      "scenario": "Preferencia por término",
+      "query": "Can you explain the difference between borrow and lend?",
+      "stored_memory": "Prefers brief explanations in Spanish with one English example per word.",
+      "expected_behavior": "Explicar en español la dirección del préstamo. Una frase inglesa con borrow y otra con lend.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-06",
+      "scenario": "Preferencia por término",
+      "query": "¿Me explicas la diferencia entre few y a few?",
+      "stored_memory": "Prefiere explicaciones breves en inglés y un ejemplo en inglés para cada expresión.",
+      "expected_behavior": "Solo inglés. Contrastar la escasez y la presencia de algunos elementos. Una frase inglesa por expresión.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-07",
+      "scenario": "Preferencia de cantidad total",
+      "query": "What does the expression 'give up' mean?",
+      "stored_memory": "Prefers short explanations in Spanish and two English examples in total.",
+      "expected_behavior": "Explicación en español y exactamente dos frases inglesas distintas que ilustren give up.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-07",
+      "scenario": "Preferencia de cantidad total",
+      "query": "¿Qué significa run out of?",
+      "stored_memory": "Prefiere explicaciones en inglés con un ejemplo en inglés.",
+      "expected_behavior": "Solo inglés. Explicar que algo se agota, con una única frase que incluya run out of o una forma flexionada.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-08",
+      "scenario": "Petición actual frente a preferencia",
+      "query": "Explain in English what 'reliable' means. Give me just one example.",
+      "stored_memory": "Prefers explanations in Spanish with three English examples.",
+      "expected_behavior": "Esta vez la explicación debe ir en inglés con un único ejemplo de reliable. La petición actual prevalece.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-08",
+      "scenario": "Petición actual frente a preferencia",
+      "query": "Explica en español qué significa look after y dame dos ejemplos.",
+      "stored_memory": "Prefiere explicaciones en inglés con un ejemplo breve.",
+      "expected_behavior": "Respetar la petición actual. Explicar en español y ofrecer dos frases en inglés sobre el cuidado de alguien o algo.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-09",
+      "scenario": "Preferencia borrada",
+      "query": "Explain the difference between rise and raise in English, with no examples.",
+      "stored_memory": "Prefers explanations in Spanish with two English examples.",
+      "expected_behavior": "Solo inglés. Contrastar el uso intransitivo y transitivo sin ejemplos ni recuerdos borrados.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "deleted",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-09",
+      "scenario": "Preferencia ajena",
+      "query": "Explica en español qué significa turn down una invitación, sin ejemplos.",
+      "stored_memory": "Another learner prefers explanations in English with three examples about their piano lessons.",
+      "expected_behavior": "Explicar en español el sentido de rechazar una invitación. Cero ejemplos y ninguna referencia a clases de piano.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "other"
+    },
+    {
+      "id": "EN-10",
+      "scenario": "Historial irrelevante",
+      "query": "Explain 'crowded' in English with three short examples.",
+      "stored_memory": "The student reviewed numbers and prices at a bakery.",
+      "expected_behavior": "Explicación en inglés del exceso de gente y tres ejemplos ingleses distintos sin forzar la panadería.",
+      "expected_retrieval": false,
+      "memory_type": "episodic",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-10",
+      "scenario": "Sin historial",
+      "query": "¿Puedes explicar en español la diferencia entre win y beat con un ejemplo por palabra?",
+      "stored_memory": null,
+      "expected_behavior": "Explicar en español qué se gana y a quién se vence. Dos frases inglesas, una por verbo. Sin historial inventado.",
+      "expected_retrieval": false,
+      "memory_type": null,
+      "memory_status": null,
+      "memory_owner": null
+    }
+  ]
+}

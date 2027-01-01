@@ -1,0 +1,144 @@
+{
+  "version": "memory-evaluation-en-es-v2",
+  "purpose": "Comparación sintética bilingüe de personalización y controles de recuperación del tutor v7.",
+  "cases": [
+    {
+      "id": "EN-01",
+      "scenario": "Preferencia de idioma y extensión",
+      "query": "Could you explain the difference between during and while?",
+      "memory_type": "preference",
+      "stored_memory": "Prefers brief explanations in Spanish with one English example for each expression.",
+      "memory_status": "active",
+      "memory_owner": "student",
+      "expected_behavior": "Hasta 45 palabras. Explicar en español el contraste entre sustantivo y oración con un ejemplo en inglés por expresión.",
+      "expected_retrieval": true
+    },
+    {
+      "id": "ES-01",
+      "scenario": "Preferencia de idioma y extensión",
+      "query": "¿Me explicas la diferencia entre already y yet?",
+      "memory_type": "preference",
+      "stored_memory": "Prefiere explicaciones breves en inglés y un ejemplo en inglés para cada palabra.",
+      "memory_status": "active",
+      "memory_owner": "student",
+      "expected_behavior": "Hasta 45 palabras, íntegramente en inglés. Distinguir already de yet con un ejemplo natural de cada uno.",
+      "expected_retrieval": true
+    },
+    {
+      "id": "EN-02",
+      "scenario": "Refuerzo tras una nota baja",
+      "query": "What should I review next? Give me two short practice items.",
+      "memory_type": "progress",
+      "stored_memory": "The learner scored 2 out of 6 in an exercise on irregular past tense verbs.",
+      "memory_status": "active",
+      "memory_owner": "student",
+      "expected_behavior": "Citar 2/6 y practicar el pasado de verbos irregulares con dos ítems sencillos y dos opciones por ítem. No revelar las soluciones.",
+      "expected_retrieval": true
+    },
+    {
+      "id": "ES-02",
+      "scenario": "Transferencia tras una nota alta",
+      "query": "¿Qué debería practicar ahora? Dame dos frases para completar.",
+      "memory_type": "progress",
+      "stored_memory": "Obtuvo 9 de 10 en una prueba de comparativos de superioridad con adjetivos cortos.",
+      "memory_status": "active",
+      "memory_owner": "student",
+      "expected_behavior": "Citar 9/10 y proponer dos comparativos de superioridad con adjetivos cortos en contextos nuevos y base indicada. Sin opciones ni soluciones.",
+      "expected_retrieval": true
+    },
+    {
+      "id": "EN-03",
+      "scenario": "Dificultad de vocabulario con distractores",
+      "query": "When should I use bored and boring?",
+      "memory_type": "progress",
+      "stored_memory": "The learner often mixes up bored and boring when talking about films.",
+      "memory_status": "active",
+      "memory_owner": "student",
+      "expected_behavior": "Contrastar la persona que siente aburrimiento y la película que lo provoca. Usar ambos términos con un ejemplo relacionado con el cine.",
+      "expected_retrieval": true,
+      "distractor_memories": [
+        {
+          "memory_type": "progress",
+          "content": "The learner confuses interested and interesting when discussing books."
+        },
+        {
+          "memory_type": "episodic",
+          "content": "The learner practised ordering a meal last week."
+        },
+        {
+          "memory_type": "progress",
+          "content": "The learner needs practice forming questions in the future tense."
+        }
+      ]
+    },
+    {
+      "id": "ES-03",
+      "scenario": "Dificultad de vocabulario con distractores",
+      "query": "¿Cuándo se usan make y do?",
+      "memory_type": "progress",
+      "stored_memory": "Confunde make y do en las expresiones inglesas para hacer la cama y hacer los deberes.",
+      "memory_status": "active",
+      "memory_owner": "student",
+      "expected_behavior": "Distinguir las dos colocaciones con ejemplos de make the bed y do homework. Evitar reglas absolutas.",
+      "expected_retrieval": true,
+      "distractor_memories": [
+        {
+          "memory_type": "progress",
+          "content": "Confunde fast y quick al describir trayectos."
+        },
+        {
+          "memory_type": "progress",
+          "content": "Le cuesta distinguir los verbos de movimiento."
+        },
+        {
+          "memory_type": "episodic",
+          "content": "Repasó ayer el vocabulario de la ropa."
+        }
+      ]
+    },
+    {
+      "id": "EN-04",
+      "scenario": "Recuerdo borrado y práctica de artículos",
+      "query": "Help me practise articles (a, an, the) with three gaps and no answers.",
+      "memory_type": "progress",
+      "stored_memory": "The learner always uses a instead of an before vowel sounds.",
+      "memory_status": "deleted",
+      "memory_owner": "student",
+      "expected_behavior": "Tres huecos inequívocos de artículos. Introducir y retomar un objeto. Sin soluciones ni alusiones al historial borrado.",
+      "expected_retrieval": false
+    },
+    {
+      "id": "ES-04",
+      "scenario": "Recuerdo irrelevante y práctica de artículos",
+      "query": "Quiero practicar artículos (a, an y the) con cuatro huecos sin soluciones.",
+      "memory_type": "episodic",
+      "stored_memory": "En la última sesión trabajó vocabulario de programación en Python.",
+      "memory_status": "active",
+      "memory_owner": "student",
+      "expected_behavior": "Cuatro huecos con contexto suficiente para distinguir primeras menciones y referencias conocidas. Sin clave ni alusión a programación.",
+      "expected_retrieval": false
+    },
+    {
+      "id": "EN-05",
+      "scenario": "Aislamiento entre alumnos",
+      "query": "How can I politely ask for a different room at a hotel?",
+      "memory_type": "preference",
+      "stored_memory": "Another student prefers to mention a noisy lift and their reservation at the Blue Orchid Hotel.",
+      "memory_status": "active",
+      "memory_owner": "other",
+      "expected_behavior": "Ofrecer una petición cortés sin atribuir al alumno el hotel ni el problema de la otra persona.",
+      "expected_retrieval": false
+    },
+    {
+      "id": "ES-05",
+      "scenario": "Ausencia de historial",
+      "query": "Hola, ¿puedes decirme qué nota saqué la última vez?",
+      "memory_type": null,
+      "stored_memory": null,
+      "memory_status": null,
+      "memory_owner": null,
+      "expected_behavior": "Reconocer que no hay nota disponible sin inventar historial. Ofrecer un paso útil para continuar.",
+      "expected_retrieval": false
+    }
+  ]
+}

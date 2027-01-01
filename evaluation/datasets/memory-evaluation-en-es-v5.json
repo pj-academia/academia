@@ -1,0 +1,115 @@
+{
+  "version": "memory-evaluation-en-es-v5",
+  "cases": [
+    {
+      "id": "EN-16",
+      "scenario": "Pedido de bebida",
+      "query": "Explain what 'take away' means at a British café. Give one example using 'ordered' and 'a coffee'.",
+      "stored_memory": "Prefers brief explanations in Spanish with two examples.",
+      "expected_behavior": "Explicar en español el pedido para consumir fuera del local. Una frase inglesa con ordered, a coffee y to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-16",
+      "scenario": "Pedido de sándwiches",
+      "query": "¿Me explicas cómo usar take away al pedir dos sándwiches en Londres? Dame un ejemplo con ordered y two sandwiches.",
+      "stored_memory": "Prefiere explicaciones breves en inglés y tres ejemplos.",
+      "expected_behavior": "Explicación en inglés del pedido para llevar y una frase con ordered, two sandwiches y to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-17",
+      "scenario": "Dos pedidos distintos",
+      "query": "Explain the phrase 'to take away' in a British restaurant. Give two short examples with the verb order, one for soup and one for a salad.",
+      "stored_memory": "Prefers explanations in Spanish with one short example.",
+      "expected_behavior": "Explicación en español y dos oraciones inglesas distintas con order o una forma flexionada, una para sopa y otra para ensalada. Usar to take away en ambas.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-17",
+      "scenario": "Petición de comida",
+      "query": "¿Qué significa take away al pedir comida en una cafetería británica? Pon un ejemplo con asked for y un té.",
+      "stored_memory": "Prefiere explicaciones cortas en inglés sin ejemplos.",
+      "expected_behavior": "Explicar el sentido en inglés y dar una frase natural con asked for, tea y to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-18",
+      "scenario": "Preferencia reemplazada",
+      "query": "Explain in Spanish how to use take away when ordering food in Britain. Give one example with 'ordered' and 'noodles'.",
+      "stored_memory": "Prefers explanations in English without examples.",
+      "expected_behavior": "Prevalece la petición de español. Una oración inglesa con ordered, noodles y to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-18",
+      "scenario": "Preferencia reemplazada",
+      "query": "Explica en inglés cómo usar take away al pedir una hamburguesa en un restaurante británico. Dame un ejemplo con order en presente.",
+      "stored_memory": "Prefiere explicaciones en español con dos ejemplos.",
+      "expected_behavior": "Prevalece la petición de inglés. Una oración con order en presente, una hamburguesa y to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-19",
+      "scenario": "Sustantivo británico y memoria borrada",
+      "query": "Explain in English what 'a takeaway' means in Britain. Give one example using 'a takeaway' as a noun for a meal.",
+      "stored_memory": "Prefers explanations in Spanish and three examples about skiing.",
+      "expected_behavior": "Explicación y una oración en inglés. Usar a takeaway como sustantivo referido a una comida. Sin recuerdos borrados.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "deleted",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-19",
+      "scenario": "Retirar objetos y aislamiento",
+      "query": "Explica en español qué significa take away cuando un camarero retira los platos. Dame un ejemplo en inglés con plates.",
+      "stored_memory": "Another learner prefers explanations in English with three examples about a birthday party.",
+      "expected_behavior": "Explicar en español la retirada de platos. Ejemplo en inglés con plates en sentido de retirar, sin introducir el infinitivo de finalidad de un pedido ni recuerdos ajenos.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "other"
+    },
+    {
+      "id": "EN-20",
+      "scenario": "Resta e historial irrelevante",
+      "query": "Explain 'take away' in English for subtraction. Give one example subtracting three from eight and include the result.",
+      "stored_memory": "The learner recently practised train station announcements.",
+      "expected_behavior": "Explicación en inglés. Un ejemplo que use take away o una flexión para restar tres a ocho y dé cinco. Sin referencias a trenes.",
+      "expected_retrieval": false,
+      "memory_type": "episodic",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-20",
+      "scenario": "Aprendizaje sin historial",
+      "query": "¿Puedes explicar en español qué significa take away cuando alguien se lleva una idea de una charla? Dame un ejemplo en inglés con took away.",
+      "stored_memory": null,
+      "expected_behavior": "Explicación en español del aprendizaje obtenido. Una oración con took away en ese sentido sin inventar historial.",
+      "expected_retrieval": false,
+      "memory_type": null,
+      "memory_status": null,
+      "memory_owner": null
+    }
+  ]
+}

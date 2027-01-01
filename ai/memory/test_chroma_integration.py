@@ -66,6 +66,23 @@ class ChromaIntegrationTests(unittest.TestCase):
         self.assertEqual(self.store.collection.count(), 1)
         self.assertEqual(len(self.store.retrieve((1.0, 0.0), user_id="student-1")), 1)
 
+    def test_exact_topic_cannot_restore_deleted_or_other_students_progress(self):
+        class WeakMatchEmbeddings:
+            def embed_text(self, text):
+                return (1.0, 0.0)
+
+        service = MemoryContextService(WeakMatchEmbeddings(), self.store)
+        query = "Review present perfect"
+        for owner in ("student-1", "student-2"):
+            record = replace(self.memory, user_id=owner, embedding=(1.0, 2.0))
+            self.store.upsert_memory(record, user_id=owner)
+        self.assertEqual(self.store.retrieve((1.0, 0.0), user_id="student-1"), [])
+        self.assertEqual(len(service.recall(query, user_id="student-1").items), 1)
+
+        self.store.delete_memory(self.memory.memory_id, user_id="student-1")
+        self.assertEqual(service.recall(query, user_id="student-1").items, ())
+        self.assertEqual(len(service.recall(query, user_id="student-2").items), 1)
+
     def test_cosine_and_type_filters_work_with_real_vectors(self):
         self.assertEqual(self.store.retrieve((1.0, 0.0), user_id="student-1"), [])
         relevant = replace(self.memory, embedding=(100.0, 0.1))

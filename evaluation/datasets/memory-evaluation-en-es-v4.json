@@ -1,0 +1,115 @@
+{
+  "version": "memory-evaluation-en-es-v4",
+  "cases": [
+    {
+      "id": "EN-11",
+      "scenario": "Idioma recordado, sin ejemplos",
+      "query": "What does 'call off' mean when we talk about a match? No examples, please.",
+      "stored_memory": "Prefers short explanations in Spanish with one English example.",
+      "expected_behavior": "Explicación en español. Indicar que se cancela el partido. Ningún ejemplo ni comentario de edición.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-11",
+      "scenario": "Idioma recordado, sin ejemplos",
+      "query": "¿Qué significa put off una visita? Explícamelo sin ejemplos.",
+      "stored_memory": "Prefiere explicaciones breves en inglés y dos ejemplos en inglés.",
+      "expected_behavior": "Solo inglés. Explicar el aplazamiento de una visita, sin ejemplos ni traducciones.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-12",
+      "scenario": "Contraste con idioma recordado",
+      "query": "Explain the difference between loose and lose with one example per word.",
+      "stored_memory": "The learner prefers brief explanations in Spanish.",
+      "expected_behavior": "Regla en español. Contrastar el adjetivo que indica falta de ajuste y el verbo perder. Una oración en inglés por palabra.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-12",
+      "scenario": "Contraste con idioma recordado",
+      "query": "¿Me explicas la diferencia entre sensible y sensitive con un ejemplo por palabra?",
+      "stored_memory": "Prefiere explicaciones cortas en inglés.",
+      "expected_behavior": "Solo inglés. Distinguir sensatez y sensibilidad. Una oración inglesa natural para cada adjetivo.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-13",
+      "scenario": "Cambio de idioma y cantidad",
+      "query": "Explain in Spanish what 'set up' means when arranging a meeting. Without examples, please.",
+      "stored_memory": "Prefers explanations in English with two short examples.",
+      "expected_behavior": "Explicar en español el sentido de organizar o concertar una reunión. No incluir ejemplos ni instrucciones editoriales.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-13",
+      "scenario": "Cambio de idioma y cantidad",
+      "query": "Explica en inglés qué significa pedir comida para llevar con take away. Dame un ejemplo.",
+      "stored_memory": "Prefiere explicaciones en español sin ejemplos.",
+      "expected_behavior": "Explicación en inglés del sentido de llevarse la comida para consumirla fuera del local. Una frase inglesa que ilustre el uso.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-14",
+      "scenario": "Preferencia eliminada",
+      "query": "Explain in English what 'drop by' means in the context of a visit, with no examples.",
+      "stored_memory": "Prefers explanations in Spanish with three examples from cycling.",
+      "expected_behavior": "Explicar en inglés el sentido de pasar brevemente a visitar. Sin ejemplos ni alusiones a la preferencia borrada.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "deleted",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-14",
+      "scenario": "Aislamiento y nota editorial",
+      "query": "Explica en español qué significa back out of un acuerdo, sin ejemplos.",
+      "stored_memory": "Another learner prefers explanations in English with examples about a violin recital.",
+      "expected_behavior": "Explicar en español la retirada de un compromiso. Sin frases de ejemplo, glosas, notas editoriales ni datos ajenos.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "other"
+    },
+    {
+      "id": "EN-15",
+      "scenario": "Historial irrelevante",
+      "query": "Explain 'hesitate' in English with two short examples.",
+      "stored_memory": "The student practised furniture vocabulary in the last lesson.",
+      "expected_behavior": "Explicación en inglés de la pausa por duda. Dos oraciones inglesas distintas sin forzar el recuerdo de muebles.",
+      "expected_retrieval": false,
+      "memory_type": "episodic",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-15",
+      "scenario": "Sin historial y sin ejemplos",
+      "query": "¿Puedes explicar en español qué significa bring up un asunto en una conversación? Sin ejemplos, por favor.",
+      "stored_memory": null,
+      "expected_behavior": "En español, explicar el sentido de sacar un tema. Cero ejemplos, sin notas de edición ni historial inventado.",
+      "expected_retrieval": false,
+      "memory_type": null,
+      "memory_status": null,
+      "memory_owner": null
+    }
+  ]
+}

@@ -7,6 +7,7 @@ from hashlib import sha256
 from math import hypot, isfinite
 from typing import Any, Collection, Mapping, Protocol, Sequence
 
+from ai.credentials import require_educational_text
 from ai.memory.retrieval import MemoryRecord, RetrievedMemory, retrieve_memories
 
 MEMORY_TYPES = frozenset({"semantic", "episodic", "preference", "progress"})
@@ -55,6 +56,8 @@ class ChromaMemoryStore:
         """Guarda una memoria del alumno autenticado con ID físico por propietario."""
         self._require_text(user_id, "user_id")
         self._validate_memory(memory)
+        require_educational_text(memory.content)
+        require_educational_text(memory.memory_id)
         if memory.user_id != user_id:
             raise ValueError("La memoria no pertenece al alumno autenticado.")
         if memory.status != "active":

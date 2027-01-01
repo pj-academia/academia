@@ -1,0 +1,189 @@
+{
+  "version": "memory-extraction-en-es-v10",
+  "cases": [
+    {
+      "id": "EN-46",
+      "interaction": "While reading the weather forecasts aloud for our school radio station, I said 'cloud' instead of 'crowd' on three of the fourteen occasions when the script said 'crowd'.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "cloud",
+          "crowd"
+        ]
+      }
+    },
+    {
+      "id": "ES-46",
+      "interaction": "Cuando redacto reseñas de alojamientos para la guía de viajes de clase, escribo «quite» en lugar de «quiet» más o menos una de cada seis veces que quiero escribir «quiet».",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "quite",
+          "quiet"
+        ]
+      }
+    },
+    {
+      "id": "EN-47",
+      "interaction": "Starting on 12 May 2032, use only Spanish for the photo captions in our astronomy newsletter, even if I submit my articles in English. Keep the headlines as they are.",
+      "existing_memories": [
+        {
+          "memory_id": "captions",
+          "content": "Prefers photo captions in English in the astronomy newsletter.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "headlines",
+          "content": "Prefers headlines in English in the astronomy newsletter.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "captions",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-47",
+      "interaction": "En las visitas virtuales a museos, deja el mapa como está. A partir del 9 de julio de 2032 quiero las pistas de la audioguía solo en inglés, incluso cuando elija la visita en español.",
+      "existing_memories": [
+        {
+          "memory_id": "map",
+          "content": "Prefiere el mapa en español en las visitas virtuales a museos.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "audio",
+          "content": "Prefiere las pistas de la audioguía en español en las visitas virtuales a museos.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "audio",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-48",
+      "interaction": "When we practise ordering at an ice cream shop, keep the menu unchanged. From 7 June 2032 onwards, I want the cashier's questions in English only, even when I place my order in Spanish.",
+      "existing_memories": [
+        {
+          "memory_id": "flavours",
+          "content": "Prefiere la carta en español al practicar pedidos en una heladería.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "till",
+          "content": "Prefiere las preguntas de caja en español al practicar pedidos en una heladería.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "till",
+        "content_terms": [
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-48",
+      "interaction": "Desde el 21 de enero de 2032, al practicar pedidos en una pizzería quiero las preguntas del camarero exclusivamente en español, aunque haga el pedido en inglés. La carta se queda como estaba.",
+      "existing_memories": [
+        {
+          "memory_id": "server",
+          "content": "Prefers the waiter's questions in English when practising ordering at a pizzeria.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "dishes",
+          "content": "Prefers the menu in English when practising ordering at a pizzeria.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "server",
+        "content_terms": [
+          "español"
+        ]
+      }
+    },
+    {
+      "id": "EN-49",
+      "interaction": "Late yesterday morning I finished the lost luggage worksheet. For each suitcase I had to underline the owner's name and then fill the gap with 'whose' or 'who's'.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "whose",
+          "who's"
+        ]
+      }
+    },
+    {
+      "id": "ES-49",
+      "interaction": "Ayer a primera hora de la tarde terminé el ejercicio de recetas de cocina. En cada receta tuve que rodear el ingrediente y después elegir entre «much» y «many» para completar la pregunta.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "much",
+          "many"
+        ]
+      }
+    },
+    {
+      "id": "EN-50",
+      "interaction": "That's all from me for today. Enjoy the rest of your weekend!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-50",
+      "interaction": "Por hoy lo dejamos aquí. ¡Que pases una tarde estupenda!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

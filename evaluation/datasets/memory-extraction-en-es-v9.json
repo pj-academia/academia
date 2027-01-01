@@ -1,0 +1,189 @@
+{
+  "version": "memory-extraction-en-es-v9",
+  "cases": [
+    {
+      "id": "EN-41",
+      "interaction": "I was writing the safety tips for our class podcast about cycling. Out of the eleven times I meant to write 'brake' in that script, I wrote 'break' twice.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "break",
+          "brake"
+        ]
+      }
+    },
+    {
+      "id": "ES-41",
+      "interaction": "Estoy preparando audios de bienvenida para un intercambio escolar. Al grabarlos, más o menos una de cada cinco veces que intento decir «make yourself at home» me sale «make your home».",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "make yourself at home",
+          "make your home"
+        ]
+      }
+    },
+    {
+      "id": "EN-42",
+      "interaction": "As of 4 March 2031, please give me the stage directions for our radio plays in Spanish only. I may read my lines in English. The stage directions should still be in Spanish then. Leave the cast lists alone.",
+      "existing_memories": [
+        {
+          "memory_id": "cast",
+          "content": "Prefers cast lists in English for radio plays.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "stage",
+          "content": "Prefers stage directions in English for radio plays.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "stage",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-42",
+      "interaction": "Desde el 3 de octubre de 2031, en el taller de huerto quiero las etiquetas de las semillas únicamente en inglés. Que yo haga preguntas en español no cambia lo de las etiquetas. Deja las instrucciones de riego como están.",
+      "existing_memories": [
+        {
+          "memory_id": "watering",
+          "content": "Prefiere las instrucciones de riego del taller de huerto en español.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "seeds",
+          "content": "Prefiere las etiquetas de las semillas del taller de huerto en español.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "seeds",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-43",
+      "interaction": "When we practise ordering at a bakery, I want the cashier's questions exclusively in English from 18 August 2031 onwards. Even if I place my order in Spanish, keep those questions in English. The menu can stay as it is.",
+      "existing_memories": [
+        {
+          "memory_id": "cashier",
+          "content": "Prefiere las preguntas de caja en español al practicar pedidos en la panadería.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "menu",
+          "content": "Prefiere la carta en español al practicar pedidos en la panadería.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "cashier",
+        "content_terms": [
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-43",
+      "interaction": "En las prácticas de llamadas a una clínica, cambia solo el idioma de los recordatorios de cita. A partir del 11 de febrero de 2031 los quiero exclusivamente en español, incluso si confirmo la hora en inglés. Mantén las preguntas de recepción como estaban.",
+      "existing_memories": [
+        {
+          "memory_id": "reminder",
+          "content": "Prefers appointment reminders in English during clinic phone practice.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "desk",
+          "content": "Prefers reception questions in English during clinic phone practice.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "reminder",
+        "content_terms": [
+          "español"
+        ]
+      }
+    },
+    {
+      "id": "EN-44",
+      "interaction": "I finished the train timetable exercise early yesterday evening. For each journey I had to circle the departure time and then complete the announcement with either 'at' or 'by'.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "at",
+          "by"
+        ]
+      }
+    },
+    {
+      "id": "ES-44",
+      "interaction": "Ayer a media mañana acabé la actividad de las postales de vacaciones. En cada postal tuve que tachar la forma incorrecta entre «went» y «gone» y copiar la frase corregida.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "went",
+          "gone"
+        ]
+      }
+    },
+    {
+      "id": "EN-45",
+      "interaction": "I'm signing off for now. Have a lovely afternoon!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-45",
+      "interaction": "Hasta aquí la charla de hoy. ¡Que tengas buen día!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

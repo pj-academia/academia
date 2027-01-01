@@ -8,7 +8,9 @@ no debe enviar los registros internos del banco al navegador.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, replace
+from datetime import date
 from hashlib import sha256
 from pathlib import Path
 from typing import Mapping, Sequence
@@ -17,7 +19,11 @@ from ai.learning_path.service import (
     SUPPORTED_LEVELS,
     SUPPORTED_SKILLS,
     DailyMission,
+    LearnerSnapshot,
     LearningPathError,
+    MissionStep,
+    _aggregate,
+    build_daily_mission,
 )
 
 
@@ -166,14 +172,136 @@ def build_activity(
     start = offset % len(matching)
     rotated = matching[start:] + matching[:start]
     selected = rotated[:question_count]
+    questions = tuple(_public_question(mission_seed, exercise) for exercise in selected)
+    # Identifica el contenido publicado, nunca al alumno ni a un intento individual.
+    identity = json.dumps([
+        mission.mission_id, mission.level, mission.skill, mission.topic,
+        [(q.question_id, q.question, q.options) for q in questions],
+    ], separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     return PracticeActivity(
-        activity_id=f"practice-v1-{sha256(mission_seed).hexdigest()[:16]}",
+        activity_id=f"practice-v2-{sha256(identity).hexdigest()[:32]}",
         level=mission.level,
         topic=mission.topic,
         title_es=mission.title_es,
         minutes=mission.minutes,
-        questions=tuple(_public_question(mission_seed, exercise) for exercise in selected),
+        questions=questions,
     )
+
+
+def build_practice_session(
+    snapshot: LearnerSnapshot,
+    today: date,
+    *,
+    bank: Sequence[Exercise] | None = None,
+    question_count: int = DEFAULT_QUESTION_COUNT,
+) -> tuple[DailyMission, PracticeActivity]:
+    """Elige una misión que el banco pueda convertir en actividad hoy."""
+    if not isinstance(snapshot, LearnerSnapshot):
+        raise PracticeBankError("La actividad necesita un perfil de aprendizaje válido.")
+    if type(question_count) is not int or not 1 <= question_count <= MAX_QUESTION_COUNT:
+        raise PracticeBankError("El número de preguntas solicitado no es válido.")
+
+    exercise_bank = tuple(bank) if bank is not None else load_exercise_bank()
+    if len({exercise.exercise_id for exercise in exercise_bank}) != len(exercise_bank):
+        raise PracticeBankError("Los identificadores del banco deben ser únicos.")
+    counts: Counter[tuple[str, str, str]] = Counter()
+    canonical_topics: dict[tuple[str, str, str], str] = {}
+    for exercise in exercise_bank:
+        key = (exercise.level, exercise.skill, _normalize(exercise.topic))
+        counts[key] += 1
+        canonical_topics.setdefault(key, exercise.topic)
+    # El orden del banco fija la secuencia de temas por nivel.
+    covered = {
+        (skill, topic): canonical_topics[(level, skill, topic)]
+        for (level, skill, topic), count in counts.items()
+        if level == snapshot.estimated_level and count >= question_count
+    }
+    eligible_evidence = tuple(
+        replace(item, topic=covered[(item.skill, _normalize(item.topic))])
+        for item in snapshot.evidence
+        if (item.skill, _normalize(item.topic)) in covered
+    )
+    planning_snapshot = LearnerSnapshot(
+        estimated_level=snapshot.estimated_level,
+        current_streak_days=snapshot.current_streak_days,
+        evidence=eligible_evidence,
+    )
+    mission = build_daily_mission(planning_snapshot, today)
+    if snapshot.evidence and not eligible_evidence:
+        # Es un repaso disponible, no el inicio de la ruta de un alumno nuevo.
+        mission = replace(
+            mission,
+            title_es="Misión de hoy: repaso de base",
+            reason_es="Un repaso breve nos ayudará a ajustar tu siguiente reto.",
+            completion_message_es="Misión completada: usaremos este resultado en tu ruta.",
+        )
+    elif len(eligible_evidence) < len(snapshot.evidence):
+        mission = replace(
+            mission,
+            reason_es=(
+                "Entre los temas con práctica disponible, este es un buen siguiente paso "
+                "para ti."
+            ),
+        )
+    if not eligible_evidence and (mission.skill, _normalize(mission.topic)) not in covered:
+        raise PracticeBankError(
+            "El banco no tiene suficientes preguntas para una misión inicial de este nivel."
+        )
+    if eligible_evidence:
+        mission = _introduce_new_topic(planning_snapshot, mission, today, covered)
+    if question_count != DEFAULT_QUESTION_COUNT:
+        # La misión genérica presupone tres preguntas. La actividad puede tener otra longitud.
+        mission = replace(
+            mission,
+            reason_es=(
+                mission.reason_es if snapshot.evidence
+                else "Este primer reto nos ayudará a personalizar tu siguiente sesión."
+            ),
+            steps=tuple(
+                replace(step, instruction_es="Responde la actividad y explica una de tus decisiones.")
+                if step.kind == "challenge" else step
+                for step in mission.steps
+            ),
+        )
+    activity = build_activity(mission, bank=exercise_bank, question_count=question_count)
+    return mission, activity
+
+
+def _introduce_new_topic(
+    snapshot: LearnerSnapshot,
+    review: DailyMission,
+    today: date,
+    covered: Mapping[tuple[str, str], str],
+) -> DailyMission:
+    """Avanza solo si no hay refuerzos ni repasos pendientes entre los temas jugables."""
+    practiced = _aggregate(snapshot.evidence)
+    if any(
+        item.accuracy < 0.70 or (today - item.last_practiced_at).days >= 7
+        for item in practiced
+    ):
+        return review
+    seen = {(item.skill, _normalize(item.topic)) for item in practiced}
+    for (skill, key), topic in covered.items():
+        if (skill, key) in seen or key == "tu punto de partida":
+            continue
+        return replace(
+            review,
+            mission_id=f"{today.isoformat()}:new:{skill}:{key.replace(' ', '-')}",
+            topic=topic,
+            skill=skill,
+            title_es=f"Misión de hoy: descubre {topic}",
+            reason_es=(
+                "Has acertado al menos el 70 % en cada tema practicado del banco disponible. "
+                "Hoy probamos un tema nuevo de tu nivel."
+            ),
+            steps=(
+                MissionStep("warm_up", 1, f"Piensa en un ejemplo de {topic}."),
+                MissionStep("challenge", 4, "Responde las tres preguntas y explica una elección."),
+                MissionStep("reflect", 2, "Revisa las explicaciones y anota algo que hayas aprendido."),
+            ),
+            completion_message_es="Tema nuevo practicado. Usaremos el resultado en tu ruta.",
+        )
+    return review
 
 
 def public_activity(activity: PracticeActivity) -> dict[str, object]:

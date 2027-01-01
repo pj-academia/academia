@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from math import isfinite
 from typing import Any, Protocol, Sequence
 
+from ai.credentials import require_educational_text
+
 
 MAX_BATCH_SIZE = 2048
 
@@ -76,6 +78,8 @@ class OpenAIEmbeddingProvider:
             raise ValueError(f"El lote no puede superar {MAX_BATCH_SIZE} textos.")
         if any(not text for text in normalized):
             raise ValueError("Los textos para embeddings no pueden estar vacíos.")
+        for text in normalized:
+            require_educational_text(text)
 
         request: dict[str, Any] = {
             "input": normalized,

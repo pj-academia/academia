@@ -1,0 +1,190 @@
+{
+  "version": "memory-extraction-en-es-v2",
+  "cases": [
+    {
+      "id": "EN-06",
+      "interaction": "When I ask a classmate for a book, I always mix up borrow and lend.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "borrow",
+          "lend"
+        ]
+      }
+    },
+    {
+      "id": "ES-06",
+      "interaction": "Siempre confundo lose y miss cuando hablo de perder el autobús.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "lose",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "EN-07",
+      "interaction": "Starting on 12 March 2027, please give me pronunciation feedback only in English, even if I ask my question in Spanish.",
+      "existing_memories": [
+        {
+          "memory_id": "pronunciation-en",
+          "memory_type": "preference",
+          "content": "Wants pronunciation feedback in Spanish."
+        },
+        {
+          "memory_id": "spelling-en",
+          "memory_type": "preference",
+          "content": "Wants spelling corrections in Spanish."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "pronunciation-en",
+        "content_terms": [
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-07",
+      "interaction": "A partir del próximo lunes quiero que las correcciones de redacción sean solo en español, incluso si envío el texto en inglés.",
+      "existing_memories": [
+        {
+          "memory_id": "oral-es",
+          "memory_type": "preference",
+          "content": "Prefiere las correcciones de expresión oral en inglés."
+        },
+        {
+          "memory_id": "writing-es",
+          "memory_type": "preference",
+          "content": "Prefiere las correcciones de redacción en inglés."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "writing-es",
+        "content_terms": [
+          "español"
+        ]
+      }
+    },
+    {
+      "id": "EN-08",
+      "interaction": "Yesterday morning I finished the travel vocabulary exercise about reporting lost luggage.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "travel",
+          "vocabulary"
+        ]
+      }
+    },
+    {
+      "id": "ES-08",
+      "interaction": "El 17 de noviembre de 2026 terminé el ejercicio de vocabulario de viajes sobre cómo alquilar un coche.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "vocabulario de viajes"
+        ]
+      }
+    },
+    {
+      "id": "EN-09",
+      "interaction": "The score I gave you for my past simple quiz was wrong. I got 11 out of 15, not 10 out of 15.",
+      "existing_memories": [
+        {
+          "memory_id": "perfect-en",
+          "memory_type": "progress",
+          "content": "Scored 10 out of 15 on the present perfect quiz."
+        },
+        {
+          "memory_id": "past-en",
+          "memory_type": "progress",
+          "content": "Scored 10 out of 15 on the past simple quiz."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "progress",
+        "target_memory_id": "past-en",
+        "content_terms": [
+          "11",
+          "15"
+        ]
+      }
+    },
+    {
+      "id": "ES-09",
+      "interaction": "En la prueba de presente perfecto no saqué 14 de 20. Revisé la nota y fue un 16 de 20.",
+      "existing_memories": [
+        {
+          "memory_id": "perfect-es",
+          "memory_type": "progress",
+          "content": "Obtuvo 14 de 20 en la prueba de presente perfecto."
+        },
+        {
+          "memory_id": "past-es",
+          "memory_type": "progress",
+          "content": "Obtuvo 14 de 20 en la prueba de pasado simple."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "progress",
+        "target_memory_id": "perfect-es",
+        "content_terms": [
+          "16",
+          "20"
+        ]
+      }
+    },
+    {
+      "id": "EN-10",
+      "interaction": "That's all for today. Take care!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-10",
+      "interaction": "¡Hasta la próxima! Que descanses.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

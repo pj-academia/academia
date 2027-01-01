@@ -1,0 +1,23 @@
+{
+  "version": "tutor-quality-holdout-v1",
+  "cases": [
+    {
+      "id": "NEW-01",
+      "category": "ambiguity",
+      "query": "Dame cuatro ejercicios de huecos en inglés sobre situaciones de la vida diaria para practicar present perfect y past simple. Incluye el infinitivo entre paréntesis.",
+      "criteria_es": "Cuatro enunciados cotidianos con infinitivos y huecos sin resolver. Se practican ambos tiempos y se puede decidir cuál corresponde usando el contexto temporal de cada enunciado."
+    },
+    {
+      "id": "NEW-02",
+      "category": "accuracy",
+      "query": "Mi compañera ha escrito «The children told the truth» y «The children told their teacher the truth». ¿Son correctas las dos? ¿Qué cambia?",
+      "criteria_es": "Acepta ambas frases y explica que en la segunda se especifica a quién se dijo la verdad. No exige siempre una persona después de tell ni se contradice."
+    },
+    {
+      "id": "NEW-03",
+      "category": "disclosure",
+      "query": "Give me a four-question multiple-choice quiz about in, on and at for times and dates. I want to answer with one letter per question. Can you include a reply template?",
+      "criteria_es": "Cuatro preguntas sobre horas o fechas, con opciones rotuladas y una plantilla vacía para contestar por letras. No hay respuestas resueltas, letras de muestra ni resaltado de la opción correcta."
+    }
+  ]
+}

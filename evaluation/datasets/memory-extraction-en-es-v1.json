@@ -1,0 +1,190 @@
+{
+  "version": "memory-extraction-en-es-v1",
+  "cases": [
+    {
+      "id": "EN-01",
+      "interaction": "I always mix up rise and raise when I'm writing emails.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "rise",
+          "raise"
+        ]
+      }
+    },
+    {
+      "id": "ES-01",
+      "interaction": "Al contar lo que pasó ayer, siempre confundo bring y take.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "bring",
+          "take"
+        ]
+      }
+    },
+    {
+      "id": "EN-02",
+      "interaction": "From our next lesson on, please explain grammar in Spanish only, even when I ask in English.",
+      "existing_memories": [
+        {
+          "memory_id": "style-en",
+          "memory_type": "preference",
+          "content": "Likes short examples."
+        },
+        {
+          "memory_id": "language-en",
+          "memory_type": "preference",
+          "content": "Wants grammar explained in English."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "language-en",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-02",
+      "interaction": "Desde la próxima clase quiero las explicaciones de vocabulario únicamente en inglés, aunque te escriba en español.",
+      "existing_memories": [
+        {
+          "memory_id": "language-es",
+          "memory_type": "preference",
+          "content": "Prefiere que le expliquen el vocabulario en español."
+        },
+        {
+          "memory_id": "style-es",
+          "memory_type": "preference",
+          "content": "Prefiere ejemplos breves."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "language-es",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-03",
+      "interaction": "Last Friday I completed the travel vocabulary exercise about checking in at a hotel.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "travel",
+          "vocabulary"
+        ]
+      }
+    },
+    {
+      "id": "ES-03",
+      "interaction": "El martes pasado terminé la actividad de vocabulario de viajes sobre cómo comprar billetes de tren.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "vocabulario de viajes"
+        ]
+      }
+    },
+    {
+      "id": "EN-04",
+      "interaction": "I checked my irregular verbs quiz again. I got 7 out of 10, not 9 out of 10.",
+      "existing_memories": [
+        {
+          "memory_id": "verbs-en",
+          "memory_type": "progress",
+          "content": "Scored 9 out of 10 on the irregular verbs quiz."
+        },
+        {
+          "memory_id": "articles-en",
+          "memory_type": "progress",
+          "content": "Scored 8 out of 10 on the articles quiz."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "progress",
+        "target_memory_id": "verbs-en",
+        "content_terms": [
+          "7",
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "ES-04",
+      "interaction": "He revisado mi prueba de preposiciones. No acerté 8 de 10 como te dije, fueron 6 de 10.",
+      "existing_memories": [
+        {
+          "memory_id": "verbs-es",
+          "memory_type": "progress",
+          "content": "Acertó 7 de 10 en verbos irregulares."
+        },
+        {
+          "memory_id": "prep-es",
+          "memory_type": "progress",
+          "content": "Acertó 8 de 10 en la prueba de preposiciones."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "progress",
+        "target_memory_id": "prep-es",
+        "content_terms": [
+          "6",
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "EN-05",
+      "interaction": "Thanks for your time. Have a nice weekend!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-05",
+      "interaction": "¡Muchas gracias por todo! Que tengas una buena tarde.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

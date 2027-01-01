@@ -7,7 +7,7 @@
       "topic": "tu punto de partida",
       "skill": "comprehension",
       "level": "A1",
-      "question": "Read: 'The café opens at nine.' When can you get a coffee?",
+      "question": "Read: 'The café opens at nine.' What time does the café open?",
       "options": ["At 8:00", "At 9:00", "At 10:00", "At 7:00"],
       "correct_option": 1,
       "explanation_es": "El texto indica que la cafetería abre a las nueve."
@@ -123,6 +123,36 @@
       "explanation_es": "La reducción estacional de la demanda también podría explicar la mejora."
     },
     {
+      "id": "PRESENT-A1-01",
+      "topic": "present simple",
+      "skill": "grammar",
+      "level": "A1",
+      "question": "My sister ___ the bus to school every day.",
+      "options": ["take", "takes", "taking", "to take"],
+      "correct_option": 1,
+      "explanation_es": "My sister equivale a she. En presente simple, añadimos una s a take y escribimos takes."
+    },
+    {
+      "id": "PRESENT-A1-02",
+      "topic": "present simple",
+      "skill": "grammar",
+      "level": "A1",
+      "question": "We ___ eat meat. We are vegetarians.",
+      "options": ["doesn't", "aren't", "don't", "isn't"],
+      "correct_option": 2,
+      "explanation_es": "Para negar una acción con we usamos don't seguido del verbo en su forma básica, como en we don't eat."
+    },
+    {
+      "id": "PRESENT-A1-03",
+      "topic": "present simple",
+      "skill": "grammar",
+      "level": "A1",
+      "question": "___ your brother play football on Sundays?",
+      "options": ["Does", "Do", "Is", "Are"],
+      "correct_option": 0,
+      "explanation_es": "Your brother equivale a he. La pregunta empieza por Does y el verbo play se queda sin s."
+    },
+    {
       "id": "PAST-A2-01",
       "topic": "past simple",
       "skill": "grammar",
@@ -147,10 +177,20 @@
       "topic": "past simple",
       "skill": "grammar",
       "level": "A2",
-      "question": "We ___ our tickets online before the trip.",
+      "question": "We ___ our tickets online last Friday.",
       "options": ["booked", "book", "booking", "books"],
       "correct_option": 0,
-      "explanation_es": "La acción está terminada y ocurre antes del viaje: booked."
+      "explanation_es": "Last Friday sitúa la reserva en un día que ya terminó. El pasado de book es booked."
+    },
+    {
+      "id": "PAST-A2-04",
+      "topic": "past simple",
+      "skill": "grammar",
+      "level": "A2",
+      "question": "I ___ my wallet on the bus yesterday.",
+      "options": ["lost", "have lost", "lose", "losing"],
+      "correct_option": 0,
+      "explanation_es": "Yesterday indica cuándo ocurrió la pérdida. Como ese día ya terminó, usamos el pasado simple de lose, que es lost."
     },
     {
       "id": "TRAVEL-A2-01",
@@ -187,20 +227,20 @@
       "topic": "present perfect",
       "skill": "grammar",
       "level": "B1",
-      "question": "I ___ this museum twice, but never in winter.",
+      "question": "I still live in York. Since I moved here in 2021, I ___ this museum six times.",
       "options": ["have visited", "visited", "visit", "am visiting"],
       "correct_option": 0,
-      "explanation_es": "Present perfect conecta la experiencia hasta ahora con el presente."
+      "explanation_es": "Since I moved here marca el inicio de un periodo que llega hasta hoy. Para contar las seis visitas acumuladas usamos have visited."
     },
     {
       "id": "PERF-B1-02",
       "topic": "present perfect",
       "skill": "grammar",
       "level": "B1",
-      "question": "She hasn't replied yet. She ___ my message.",
+      "question": "She ___ any of my messages since Monday. They are all still marked as unread.",
       "options": ["hasn't seen", "didn't see", "doesn't see", "not see"],
       "correct_option": 0,
-      "explanation_es": "Yet suele aparecer con present perfect para una acción pendiente hasta ahora."
+      "explanation_es": "Los mensajes siguen sin leerse. Para indicar que no ha visto ninguno desde el lunes hasta ahora usamos hasn't seen."
     },
     {
       "id": "PERF-B1-03",
@@ -227,7 +267,7 @@
       "topic": "conditionals",
       "skill": "grammar",
       "level": "B1",
-      "question": "If you ___ your ticket, contact the station staff.",
+      "question": "Keep your ticket safe during tomorrow's journey. If you ___ it, contact the station staff.",
       "options": ["lose", "will lose", "would lose", "lost"],
       "correct_option": 0,
       "explanation_es": "En la primera condicional, la oración con if usa presente simple."
@@ -271,6 +311,36 @@
       "options": ["colleagues", "customers", "managers", "clients"],
       "correct_option": 0,
       "explanation_es": "Colleagues son las personas con las que trabajas."
+    },
+    {
+      "id": "THIRD-B2+-01",
+      "topic": "third conditional",
+      "skill": "grammar",
+      "level": "B2+",
+      "question": "We missed the last train last night. If we had left the restaurant ten minutes earlier, we ___ it.",
+      "options": ["would catch", "have caught", "would have caught", "will catch"],
+      "correct_option": 2,
+      "explanation_es": "El tren ya salió. Para imaginar un resultado distinto en el pasado usamos would have y el participio de catch, que es caught."
+    },
+    {
+      "id": "THIRD-B2+-02",
+      "topic": "third conditional",
+      "skill": "grammar",
+      "level": "B2+",
+      "question": "Leah missed last year's application deadline. If she ___ the advert in time, she would have applied.",
+      "options": ["had seen", "would see", "has seen", "sees"],
+      "correct_option": 0,
+      "explanation_es": "Imaginamos que Leah vio el anuncio a tiempo, aunque el plazo ya pasó. Tras if usamos el pasado perfecto had seen."
+    },
+    {
+      "id": "THIRD-B2+-03",
+      "topic": "third conditional",
+      "skill": "grammar",
+      "level": "B2+",
+      "question": "Rewrite without 'if': 'If the engineers had spotted the fault in time, they would have avoided the shutdown.' ___ the engineers spotted the fault in time, they would have avoided the shutdown.",
+      "options": ["Were", "Would", "Did", "Had"],
+      "correct_option": 3,
+      "explanation_es": "En un registro formal podemos omitir if y colocar had delante del sujeto. Had the engineers spotted equivale a If the engineers had spotted."
     }
   ]
 }

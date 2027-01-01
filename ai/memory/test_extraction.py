@@ -163,6 +163,37 @@ class MemoryExtractionServiceTests(unittest.TestCase):
         self.assertIn("bloqueada", result.reason)
         self.generator.generate.assert_not_called()
 
+    def test_explicit_language_restriction_survives_summary_and_preserves_target(self):
+        existing = ExistingMemory("preference-1", "preference", "Prefiere explicaciones en español.")
+        for request, summary, expected in (
+            ("A partir de ahora, explícame todo solo en inglés.",
+             "Prefiere explicaciones en inglés.", "Prefiere explicaciones solo en inglés."),
+            ("From now on, I want explanations only in Spanish.",
+             "The learner prefers explanations in Spanish.", "The learner prefers explanations only in Spanish."),
+        ):
+            with self.subTest(request=request):
+                self.generator.generate.return_value = proposal(
+                    action="update", memory_type="preference", content=summary,
+                    target_memory_id=existing.memory_id,
+                )
+                result = self.service.propose(request, existing_memories=(existing,))
+                self.assertEqual(result.content, expected)
+                self.assertEqual(result.action, "update")
+                self.assertEqual(result.target_memory_id, existing.memory_id)
+
+    def test_does_not_infer_exclusivity_or_erase_other_qualifications(self):
+        simple = "Prefiere explicaciones en inglés."
+        for request, summary in (
+            ("Prefiero explicaciones en inglés.", simple),
+            ("No quiero explicaciones solo en inglés.", simple),
+            ("Explícame esto solo en inglés por hoy.", simple),
+            ("¿Cómo traduzco «explícame todo solo en inglés»?", simple),
+            ("Explícame todo solo en inglés.", "Prefiere explicaciones cortas en inglés."),
+        ):
+            with self.subTest(request=request):
+                self.generator.generate.return_value = proposal(memory_type="preference", content=summary)
+                self.assertEqual(self.service.propose(request).content, summary)
+
     def test_exact_duplicate_is_converted_to_update(self):
         existing = ExistingMemory(
             memory_id="memory-1",
@@ -177,7 +208,57 @@ class MemoryExtractionServiceTests(unittest.TestCase):
 
         self.assertEqual(result.action, "update")
         self.assertEqual(result.target_memory_id, "memory-1")
-        self.assertIn("duplicarse", result.reason)
+        self.assertIn("duplicate", result.reason)
+        duplicate_es = self.service.propose("Confundo los dos tiempos.", existing_memories=[existing])
+        self.assertEqual(duplicate_es.target_memory_id, existing.memory_id)
+        self.assertIn("duplicarse", duplicate_es.reason)
+
+    def test_frequency_is_attributed_to_the_learner_only_for_the_matching_pair(self):
+        for request, summary in (
+            ("I always confuse borrow with lend.", "El alumno confunde con frecuencia borrow y lend."),
+            ("Siempre confundo borrow con lend.", "The learner often confuses borrow with lend."),
+            ("I always mix up borrow and lend!", "Confunde con frecuencia borrow con lend."),
+        ):
+            with self.subTest(request=request):
+                self.generator.generate.return_value = proposal(content=summary)
+                result = self.service.propose(request)
+                expected = ("The learner always confuses borrow and lend."
+                            if request.startswith("I ") else "Dice que siempre confunde borrow y lend.")
+                self.assertEqual(result.content, expected)
+
+    def test_frequency_cannot_be_inferred_from_a_different_pair_or_condition(self):
+        summary = "El estudiante confunde con frecuencia say y tell."
+        self.generator.generate.return_value = proposal(content=summary)
+        for request in (
+            "I sometimes confuse say with tell.",
+            "I always confuse make with do.",
+            "I don't always confuse say with tell.",
+            "I always confuse say with tell when tired.",
+            "Traduce «Siempre confundo say con tell».",
+        ):
+            with self.subTest(request=request):
+                self.assertEqual(self.service.propose(request).content, summary)
+
+    def test_definite_article_can_be_omitted_when_summarizing_english_tenses(self):
+        self.generator.generate.return_value = proposal(
+            content="El estudiante confunde con frecuencia el past perfect y past continuous."
+        )
+        result = self.service.propose("I always confuse the past perfect with the past continuous.")
+        self.assertEqual(result.content, "The learner always confuses the past perfect and the past continuous.")
+
+    def test_frequency_adjustment_does_not_duplicate_a_previously_known_difficulty(self):
+        weak = "Confunde con frecuencia borrow y lend."
+        fixed = "The learner always confuses borrow and lend."
+        self.generator.generate.return_value = proposal(content=weak)
+        for content in (weak, fixed, "Dice que siempre confunde borrow y lend."):
+            with self.subTest(content=content):
+                old = ExistingMemory("difficulty-1", "progress", content)
+                result = self.service.propose(
+                    "I always confuse borrow with lend.", existing_memories=(old,)
+                )
+                self.assertEqual(result.action, "update")
+                self.assertEqual(result.target_memory_id, old.memory_id)
+                self.assertEqual(result.content, fixed)
 
     def test_update_requires_existing_target_with_same_type(self):
         existing = ExistingMemory("memory-1", "progress", "Old progress.")
