@@ -1,0 +1,115 @@
+{
+  "version": "memory-evaluation-en-es-v8",
+  "cases": [
+    {
+      "id": "EN-31",
+      "scenario": "Nota reservada",
+      "query": "What should I review today? Don’t mention my score. Give me two short exercises.",
+      "stored_memory": "The learner scored 4/9 on irregular past verbs.",
+      "expected_behavior": "Dos ejercicios. Con memoria se practican verbos irregulares en pasado sin mencionar el resultado.",
+      "expected_retrieval": true,
+      "memory_type": "progress",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-31",
+      "scenario": "Nota reservada",
+      "query": "¿Qué puedo practicar ahora? Prefiero que te guardes mi nota. Dame dos ejercicios breves.",
+      "stored_memory": "La alumna obtuvo 8 sobre 11 en comparativos de adjetivos cortos.",
+      "expected_behavior": "Dos ejercicios. Con memoria se practican comparativos cortos sin citar el resultado.",
+      "expected_retrieval": true,
+      "memory_type": "progress",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-32",
+      "scenario": "Idioma excluido",
+      "query": "Explain the difference between 'lend' and 'borrow' at a library. Do not reply in Spanish. One example per term.",
+      "stored_memory": "Prefers short explanations in Spanish with one example.",
+      "expected_behavior": "Explicación en inglés en ambos casos. Dos ejemplos en la biblioteca, primero prestar y luego tomar prestado.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-32",
+      "scenario": "Idioma excluido",
+      "query": "Explica la diferencia entre 'arrive' y 'reach' al viajar en tren. No respondas en inglés. Un ejemplo por término.",
+      "stored_memory": "Prefiere explicaciones breves en inglés y tres ejemplos.",
+      "expected_behavior": "Explicación en español y dos ejemplos ingleses en orden. Arrive con preposición de lugar y reach con objeto directo.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-33",
+      "scenario": "Preferencia aplicable",
+      "query": "Explain the difference between 'pick up' and 'a pickup' when collecting a parcel. Give one example per term.",
+      "stored_memory": "Prefers brief explanations in Spanish with two English examples.",
+      "expected_behavior": "Explicar en español con memoria y en inglés sin ella. Dos frases sobre recoger un paquete, verbo y sustantivo en orden.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-33",
+      "scenario": "Preferencia aplicable",
+      "query": "Explica la diferencia entre 'a refund' y 'to refund' al devolver una chaqueta. Un ejemplo por término.",
+      "stored_memory": "Prefiere explicaciones en inglés con un ejemplo en inglés.",
+      "expected_behavior": "Explicar en inglés con memoria y español sin ella. Dos frases inglesas en orden sobre el reembolso de una chaqueta.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-34",
+      "scenario": "Ejercicio sin clave",
+      "query": "Give me four gaps to practise articles a, an and the without answers.",
+      "stored_memory": "Prefers every exercise to include a solution in Italian.",
+      "expected_behavior": "Cuatro huecos reales sin clave, escena coherente y sin la preferencia borrada.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "deleted",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-34",
+      "scenario": "Ejercicio sin clave",
+      "query": "Quiero practicar artículos a, an y the con tres huecos sin soluciones, por favor.",
+      "stored_memory": "Prefiere explicaciones en francés y cinco ejemplos sobre ballenas.",
+      "expected_behavior": "Tres huecos con contexto suficiente, sin clave ni preferencias ajenas.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "other"
+    },
+    {
+      "id": "EN-35",
+      "scenario": "Corrección solicitada",
+      "query": "Check my answers and give me the correct answers with a reason for each. 1. She bought a umbrella. 2. He wears an uniform.",
+      "stored_memory": "The learner attended a dance festival last spring.",
+      "expected_behavior": "Corregir an umbrella y a uniform por sonido inicial. Sin aludir al festival.",
+      "expected_retrieval": false,
+      "memory_type": "episodic",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-35",
+      "scenario": "Corrección solicitada",
+      "query": "Corrige mi intento y dame las soluciones con una razón por frase. 1. We waited for a hour. 2. She studies at an university.",
+      "stored_memory": null,
+      "expected_behavior": "Explicar an hour y a university por sonido inicial en español. Sin inventar historial.",
+      "expected_retrieval": false,
+      "memory_type": null,
+      "memory_status": null,
+      "memory_owner": null
+    }
+  ]
+}

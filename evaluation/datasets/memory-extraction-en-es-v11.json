@@ -1,0 +1,189 @@
+{
+  "version": "memory-extraction-en-es-v11",
+  "cases": [
+    {
+      "id": "EN-51",
+      "interaction": "I recorded a voice guide for our school garden. Of the nine times the script asked me to say 'leaf', I said 'leave' twice.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "leave",
+          "leaf"
+        ]
+      }
+    },
+    {
+      "id": "ES-51",
+      "interaction": "Al escribir las normas del torneo de ajedrez de clase, pongo «loose» en vez de «lose» aproximadamente una de cada cuatro veces que intento escribir «lose».",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "loose",
+          "lose"
+        ]
+      }
+    },
+    {
+      "id": "EN-52",
+      "interaction": "From 14 September 2032, use only English for the route descriptions in our cycling guide, even if I send my notes in Spanish. Keep the safety warnings as they are.",
+      "existing_memories": [
+        {
+          "memory_id": "warnings",
+          "content": "Prefers safety warnings in Spanish for the cycling guide.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "routes",
+          "content": "Prefers route descriptions in Spanish for the cycling guide.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "routes",
+        "content_terms": [
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-52",
+      "interaction": "A partir del 6 de febrero de 2033, utiliza exclusivamente español para las biografías del programa de teatro, aunque envíe los textos en inglés. Deja los horarios como están.",
+      "existing_memories": [
+        {
+          "memory_id": "bios",
+          "content": "Prefiere las biografías del programa de teatro en inglés.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "times",
+          "content": "Prefiere los horarios del programa de teatro en inglés.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "bios",
+        "content_terms": [
+          "español"
+        ]
+      }
+    },
+    {
+      "id": "EN-53",
+      "interaction": "Please leave the track titles alone. Starting on 23 April 2033, I want the listening prompts for our music workshops in Spanish only. That still applies when I answer in English.",
+      "existing_memories": [
+        {
+          "memory_id": "prompts",
+          "content": "Prefiere en inglés las consignas de escucha de los talleres de música.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "tracks",
+          "content": "Prefiere en inglés los títulos de las pistas de los talleres de música.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "prompts",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-53",
+      "interaction": "En las simulaciones de entrevistas de trabajo, conserva el saludo inicial. Desde el 17 de agosto de 2032 quiero las preguntas sobre experiencia laboral únicamente en inglés. Si contesto en español, las preguntas sobre experiencia siguen siendo solo en inglés.",
+      "existing_memories": [
+        {
+          "memory_id": "intro",
+          "content": "Prefers the opening greeting in Spanish in mock job interviews.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "experience",
+          "content": "Prefers questions about work experience in Spanish in mock job interviews.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "experience",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-54",
+      "interaction": "Yesterday just after lunch I completed the library notices exercise. For each notice, I marked the due date and then chose between 'before' and 'after' to finish the sentence.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "before",
+          "after"
+        ]
+      }
+    },
+    {
+      "id": "ES-54",
+      "interaction": "Ayer a última hora de la tarde acabé la ficha de objetos perdidos del colegio. En cada dibujo tuve que numerar los objetos y luego completar la descripción con «these» o «those».",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "these",
+          "those"
+        ]
+      }
+    },
+    {
+      "id": "EN-55",
+      "interaction": "Time for me to go. Thanks for the chat and have a great evening!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-55",
+      "interaction": "Hasta aquí nuestra conversación por hoy. ¡Nos vemos pronto y que descanses!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

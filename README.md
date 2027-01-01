@@ -54,6 +54,8 @@ Los hooks formatean y lintean antes de cada commit y validan que el mensaje siga
 | Backend · arquitectura | `backend/` → `uv run lint-imports` |
 | IA · pruebas unitarias e integración Chroma | raíz → `.\.venv\Scripts\python.exe -m unittest discover -s ai -t . -v` |
 | IA · demo local de memoria | raíz → `.\.venv\Scripts\python.exe -m ai.memory.demo` |
+| IA · del diagnóstico a la segunda sesión | raíz → `.\.venv\Scripts\python.exe -X utf8 -m ai.learning_journey_demo` |
+| IA · pruebas del sistema de evaluación | raíz → `.\.venv\Scripts\python.exe -m unittest discover -s evaluation -t . -v` |
 | IA · plan de evaluación sin coste | raíz → `.\.venv\Scripts\python.exe -m evaluation.run_tutor_comparison --dry-run` |
 | Frontend · tests | `frontend/` → `pnpm test` |
 | Frontend · lint, tipos y formato | `frontend/` → `pnpm lint && pnpm typecheck && pnpm format` |
@@ -70,6 +72,8 @@ docs/        Decisiones, plan y ADRs
 ```
 
 ## Módulos de IA y demo de memoria
+
+La [verificación de IA, memoria y evaluación](docs/validacion-ia.md) resume las pruebas locales, las ejecuciones con OpenAI y los límites de los resultados.
 
 `ai/` contiene el test diagnóstico de inglés, los prompts, el proveedor de embeddings, la recuperación de memorias, la preparación de turnos del tutor y el registro de evaluación. La [guía de memoria](ai/memory/README.md) incluye el contrato del servicio y una demo local con Chroma real y vectores simulados; la [guía del tutor](ai/tutor/README.md) documenta la petición y respuesta de OpenAI mediante clientes simulados.
 

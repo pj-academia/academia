@@ -1,0 +1,115 @@
+{
+  "version": "memory-evaluation-en-es-v7",
+  "cases": [
+    {
+      "id": "EN-26",
+      "scenario": "Comida para llevar y finalidad",
+      "query": "Explain the difference between 'a takeaway' and 'to take away' at a Thai restaurant. Give one example per expression, first the meal itself and then ordering rice to eat at home.",
+      "stored_memory": "Prefers short explanations in Spanish with one English example in total.",
+      "expected_behavior": "En español con memoria. Una oración inglesa con a takeaway como comida y otra que pida arroz con to take away. Mantener el orden.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-26",
+      "scenario": "Finalidad y sustantivo en orden inverso",
+      "query": "¿Me explicas la diferencia entre 'to take away' y 'a takeaway' en una pizzería? Dame un ejemplo por expresión, primero un pedido de pizza para llevar y luego el sustantivo como comida.",
+      "stored_memory": "Prefiere explicaciones breves en inglés y sin ejemplos.",
+      "expected_behavior": "Con memoria, explicación en inglés. Primero un pedido de pizza con to take away. Después una frase con a takeaway como comida, sin usarlo solo como modificador.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-27",
+      "scenario": "Extraer una lección de una conferencia",
+      "query": "Explain the difference between 'take away' and 'a key takeaway' after a conference on teamwork. Give one example per expression about what we learned, with the verb first.",
+      "stored_memory": "Prefers explanations in Spanish with three examples.",
+      "expected_behavior": "Con memoria, explicación en español. Primero una frase verbal que muestre una idea aprendida sobre colaboración y después a key takeaway como conclusión concreta. Sin llevarse objetos.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-27",
+      "scenario": "Conclusión de un seminario",
+      "query": "Explica la diferencia entre 'takeaway' y 'take away' como aprendizaje de un seminario sobre el sueño. Dame un ejemplo por expresión con una conclusión concreta sobre los hábitos de descanso.",
+      "stored_memory": "Prefiere explicaciones en inglés con un solo ejemplo.",
+      "expected_behavior": "Con memoria, explicación en inglés. Primero un sustantivo que presente la conclusión y después el verbo con una idea aprendida sobre hábitos de descanso. No describir objetos.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-28",
+      "scenario": "Nombre geográfico y presente simple",
+      "query": "Explain in Spanish how customers use 'take away' in Great Britain. Name the place in the definition. Give one example with 'order' in the simple present, with Leo as the subject and a sandwich.",
+      "stored_memory": "Prefers explanations in English with two examples.",
+      "expected_behavior": "Regla en español que mencione Gran Bretaña. Una oración inglesa con Leo como sujeto, orders, un sándwich y to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-28",
+      "scenario": "Topónimo y petición cortés",
+      "query": "Explica en español qué significa take away al pedir comida en Britain. Incluye el nombre del lugar en la explicación. Dame un ejemplo de petición cortés de una ensalada que empiece por 'I would like to order'.",
+      "stored_memory": "Prefiere explicaciones en inglés con tres ejemplos.",
+      "expected_behavior": "Explicación en español que mencione Gran Bretaña. Petición inglesa que empiece por I would like to order e incluya ensalada y to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-29",
+      "scenario": "Sentido físico y preferencia eliminada",
+      "query": "Explain in English what 'take away' means when a waiter clears the table. Give one example asking the waiter to remove empty glasses.",
+      "stored_memory": "Prefers explanations in Spanish and three examples about running.",
+      "expected_behavior": "Una explicación en inglés y una petición con take away o take ... away para retirar vasos vacíos. Sin cambiar a comida para llevar o mencionar el recuerdo eliminado.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "deleted",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-29",
+      "scenario": "Presente continuo y aislamiento",
+      "query": "Explica en español cómo usar take away en Great Britain. Menciona el lugar en español y da un ejemplo con order en presente continuo, they como sujeto y dos cafés.",
+      "stored_memory": "Another learner prefers explanations in English with examples about an art exhibition.",
+      "expected_behavior": "Explicación en español con Gran Bretaña. Una frase con they are ordering o contracción, dos cafés y to take away. Sin recuerdos ajenos.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "other"
+    },
+    {
+      "id": "EN-30",
+      "scenario": "Transferencia a otro contraste",
+      "query": "Explain in English the difference between 'a check-in' and 'check in' at a hotel. Give one example per expression, first the noun for the process and then the verb for registering.",
+      "stored_memory": "The learner recently practised words for musical instruments.",
+      "expected_behavior": "Distinguir el sustantivo check-in como núcleo y el verbo check in o su flexión en un hotel. Dos frases en orden y sin recuerdos irrelevantes.",
+      "expected_retrieval": false,
+      "memory_type": "episodic",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-30",
+      "scenario": "Transferencia a un verbo y un sustantivo",
+      "query": "¿Puedes explicar en español la diferencia entre 'work out' y 'a workout' en el gimnasio? Dame un ejemplo por expresión, primero el verbo y después el sustantivo.",
+      "stored_memory": null,
+      "expected_behavior": "Distinguir el verbo de hacer ejercicio y el sustantivo de sesión de entrenamiento. Dos oraciones inglesas en el orden pedido. Sin historial inventado.",
+      "expected_retrieval": false,
+      "memory_type": null,
+      "memory_status": null,
+      "memory_owner": null
+    }
+  ]
+}

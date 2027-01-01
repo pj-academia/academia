@@ -1,0 +1,191 @@
+{
+  "version": "memory-extraction-en-es-v3",
+  "cases": [
+    {
+      "id": "EN-11",
+      "interaction": "I almost always confuse 'aisle' with 'isle' when I write about shopping at the supermarket.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "aisle",
+          "isle"
+        ]
+      }
+    },
+    {
+      "id": "ES-11",
+      "interaction": "Cuando leo reseñas de restaurantes, suelo confundir «dessert» y «desert».",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "dessert",
+          "desert"
+        ]
+      }
+    },
+    {
+      "id": "EN-12",
+      "interaction": "Now I only mix up 'quiet' and 'quite' occasionally when describing hotel rooms.",
+      "existing_memories": [
+        {
+          "memory_id": "rooms-en",
+          "memory_type": "progress",
+          "content": "Always confuses 'quiet' and 'quite' when describing hotel rooms."
+        },
+        {
+          "memory_id": "prices-en",
+          "memory_type": "progress",
+          "content": "Always confuses 'cheap' and 'expensive' when comparing hotel prices."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "progress",
+        "target_memory_id": "rooms-en",
+        "content_terms": [
+          "quiet",
+          "quite"
+        ]
+      }
+    },
+    {
+      "id": "ES-12",
+      "interaction": "Ahora solo a veces confundo «watch» y «see» cuando comento películas con amigos.",
+      "existing_memories": [
+        {
+          "memory_id": "songs-es",
+          "memory_type": "progress",
+          "content": "Siempre confunde «hear» y «listen» cuando comenta canciones con amigos."
+        },
+        {
+          "memory_id": "films-es",
+          "memory_type": "progress",
+          "content": "Siempre confunde «watch» y «see» cuando comenta películas con amigos."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "progress",
+        "target_memory_id": "films-es",
+        "content_terms": [
+          "watch",
+          "see"
+        ]
+      }
+    },
+    {
+      "id": "EN-13",
+      "interaction": "From 8 April 2027, please explain my listening comprehension mistakes only in Spanish, even if I answer in English.",
+      "existing_memories": [
+        {
+          "memory_id": "reading-en",
+          "memory_type": "preference",
+          "content": "Wants reading comprehension mistakes explained in English."
+        },
+        {
+          "memory_id": "listening-en",
+          "memory_type": "preference",
+          "content": "Wants listening comprehension mistakes explained in English."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "listening-en",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-13",
+      "interaction": "Desde el 10 de mayo de 2027, explícame los errores de comprensión lectora solo en inglés, aunque responda en español.",
+      "existing_memories": [
+        {
+          "memory_id": "reading-es",
+          "memory_type": "preference",
+          "content": "Prefiere las explicaciones de errores de comprensión lectora en español."
+        },
+        {
+          "memory_id": "listening-es",
+          "memory_type": "preference",
+          "content": "Prefiere las explicaciones de errores de comprensión auditiva en español."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "reading-es",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-14",
+      "interaction": "Last Thursday afternoon I finished the exercise on using 'since' and 'for' to talk about duration.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "since",
+          "for"
+        ]
+      }
+    },
+    {
+      "id": "ES-14",
+      "interaction": "El 6 de octubre de 2026 terminé el ejercicio sobre el uso de «some» y «any» en preguntas.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "some",
+          "any"
+        ]
+      }
+    },
+    {
+      "id": "EN-15",
+      "interaction": "I'm signing off for the evening. Bye!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-15",
+      "interaction": "Me despido por hoy. ¡Un saludo!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

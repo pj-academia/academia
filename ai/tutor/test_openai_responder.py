@@ -7,7 +7,7 @@ from ai.tutor.openai_responder import (
     OpenAITutorResponder,
     TutorResponseError,
 )
-from ai.tutor.service import MemoryContextProvider, TutorTurnService
+from ai.tutor.service import TUTOR_PROMPT_VERSION, MemoryContextProvider, TutorTurnService
 
 
 @dataclass
@@ -63,7 +63,7 @@ def valid_request():
         "instructions": "Tutor rules",
         "input": [{"role": "user", "content": "Hello"}],
         "store": False,
-        "metadata": {"prompt_version": "tutor-system-v2"},
+        "metadata": {"prompt_version": TUTOR_PROMPT_VERSION},
     }
 
 
@@ -110,6 +110,15 @@ class OpenAITutorResponderTests(unittest.TestCase):
         self.assertIsNone(reply.input_tokens)
         self.assertIsNone(reply.output_tokens)
         self.assertIsNone(reply.total_tokens)
+
+    def test_solved_reply_template_is_hidden_but_original_can_be_audited(self):
+        source = "Choose a or an.\n1. ___ bicycle\n2. ___ octopus\nReply like this: 1. a, 2. an"
+        client = FakeClient(response=FakeResponse(output_text=source))
+        captured = []
+        reply = OpenAITutorResponder(client).generate(valid_request(), on_original=captured.append)
+        self.assertEqual(captured, [source])
+        self.assertEqual(reply.text, source.replace("1. a, 2. an", "1. ___, 2. ___"))
+        self.assertEqual(client.responses.call_count, 1)
 
     def test_valid_refusal_is_returned_as_a_controlled_reply(self):
         response = FakeResponse(

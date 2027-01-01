@@ -1,0 +1,215 @@
+{
+  "version": "memory-extraction-en-es-v13",
+  "cases": [
+    {
+      "id": "EN-61",
+      "interaction": "Please use exclusively English for the pronunciation tips in our poetry sessions.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "preference",
+        "target_memory_id": null,
+        "content_terms": [
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-61",
+      "interaction": "En las prácticas de conversación sobre viajes quiero las correcciones de entonación solo en español.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "preference",
+        "target_memory_id": null,
+        "content_terms": [
+          "español"
+        ]
+      }
+    },
+    {
+      "id": "EN-62",
+      "interaction": "Starting on 16 November 2033, use only English for the experiment instructions in our science journal, even if I submit my observations in Spanish. Keep the experiment titles as they are.",
+      "existing_memories": [
+        {
+          "memory_id": "labels",
+          "content": "Prefers experiment titles in Spanish for the science journal.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "steps",
+          "content": "Prefers experiment instructions in Spanish for the science journal.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "steps",
+        "content_terms": [
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-62",
+      "interaction": "Desde el 4 de junio de 2034, usa únicamente español para los subtítulos de los vídeos de cocina, aunque grabe la narración en inglés. Deja las recetas como están.",
+      "existing_memories": [
+        {
+          "memory_id": "subs",
+          "content": "Prefiere los subtítulos de los vídeos de cocina en inglés.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "recipes",
+          "content": "Prefiere las recetas de los vídeos de cocina en inglés.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "subs",
+        "content_terms": [
+          "español"
+        ]
+      }
+    },
+    {
+      "id": "EN-63",
+      "interaction": "Leave the sound effects list alone. From 25 January 2034 I want the narrator's lines in our mystery plays in Spanish only. This still applies when I rehearse in English.",
+      "existing_memories": [
+        {
+          "memory_id": "narration",
+          "content": "Prefiere en inglés las frases del narrador en las obras de misterio.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "sound",
+          "content": "Prefiere en inglés la lista de efectos de sonido en las obras de misterio.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "narration",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-63",
+      "interaction": "En las llamadas simuladas para reservar mesa, mantén el mensaje de bienvenida. A partir del 12 de abril de 2034 quiero las preguntas sobre alergias exclusivamente en inglés. Esto se mantiene incluso si hago la reserva en español.",
+      "existing_memories": [
+        {
+          "memory_id": "welcome",
+          "content": "Prefers the welcome message in Spanish in mock restaurant booking calls.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "allergies",
+          "content": "Prefers allergy questions in Spanish in mock restaurant booking calls.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "allergies",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-64",
+      "interaction": "In our art quizzes, please change the language setting only for the hints. I prefer English for those hints, but Spanish is fine too.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "preference",
+        "target_memory_id": null,
+        "content_terms": [
+          "english",
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-64",
+      "interaction": "En los ejercicios de orientación cambia el idioma solo para las indicaciones del mapa. Prefiero esas indicaciones en español, pero también me sirven en inglés.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "preference",
+        "target_memory_id": null,
+        "content_terms": [
+          "español",
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-65",
+      "interaction": "For the vocabulary cards in our nature club, I now prefer the example sentences in Spanish by default. English examples are also welcome. Keep the definitions as they are.",
+      "existing_memories": [
+        {
+          "memory_id": "definitions",
+          "content": "Prefers definitions in English on nature club vocabulary cards.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "examples",
+          "content": "Prefers example sentences in English on nature club vocabulary cards.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "examples",
+        "content_terms": [
+          "spanish",
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-65",
+      "interaction": "Para los debates de clase ahora prefiero las preguntas de apertura en inglés por defecto. También acepto esas preguntas en español. Mantén los resúmenes finales como están.",
+      "existing_memories": [
+        {
+          "memory_id": "opening",
+          "content": "Prefiere las preguntas de apertura de los debates de clase en español.",
+          "memory_type": "preference"
+        },
+        {
+          "memory_id": "closing",
+          "content": "Prefiere los resúmenes finales de los debates de clase en español.",
+          "memory_type": "preference"
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "opening",
+        "content_terms": [
+          "inglés",
+          "español"
+        ]
+      }
+    }
+  ]
+}

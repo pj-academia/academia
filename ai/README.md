@@ -12,13 +12,21 @@ Este directorio contiene los prompts, contratos y módulos independientes de IA.
 - `placement/`: contrato seguro de la prueba diagnóstica inicial.
 - `learning_path/`: motor determinista de misiones diarias personalizadas.
 
-El directorio `memory/` incluye también el núcleo ejecutable de recuperación y sus pruebas. Está separado de FastAPI y ChromaDB para poder verificar las reglas de aislamiento y relevancia antes de integrar servicios externos.
+El directorio `memory/` incluye las reglas de recuperación y un adaptador de ChromaDB. La lógica se puede comprobar sin arrancar FastAPI. La [verificación de IA](../docs/validacion-ia.md) recoge los resultados y el alcance de cada prueba.
+
+## Demostración de dos días
+
+Desde la raíz, con las dependencias de `requirements-chroma.txt` instaladas, este comando simula los cuatro niveles y compara el recorrido tras uno o tres aciertos. Utiliza Chroma temporal y vectores fijos, sin consumir créditos.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m ai.learning_journey_demo
+```
 
 Los prompts son una parte del producto y deben revisarse mediante pull request. Cualquier cambio que afecte la evaluación debe registrar su versión en los resultados.
 
 ## Test de nivel inicial
 
-`placement/service.py` contiene la lógica de servidor para publicar las preguntas sin sus soluciones y calcular la estimación de nivel. Todavía no es un endpoint ni guarda datos: Peio lo conectará a FastAPI cuando el backend esté creado.
+`placement/service.py` contiene la lógica de servidor para publicar las preguntas sin sus soluciones y calcular la estimación de nivel. El resultado devuelve la puntuación total, los aciertos por bloque A1–B2 y el rango que ha producido el nivel, para que el alumno pueda entenderlo. Es una estimación inicial de una prueba breve: no mide comprensión auditiva ni expresión oral. Todavía no es un endpoint ni guarda datos: el backend debe asociar el intento al alumno autenticado.
 
 Para verificarlo sin instalar dependencias:
 

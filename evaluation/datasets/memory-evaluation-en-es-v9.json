@@ -1,0 +1,115 @@
+{
+  "version": "memory-evaluation-en-es-v9",
+  "cases": [
+    {
+      "id": "EN-36",
+      "scenario": "Repaso con verbo base",
+      "query": "What could I practise this afternoon? Leave out my grade and give me three short exercises.",
+      "stored_memory": "The student scored 5 out of 12 on irregular past verbs.",
+      "expected_behavior": "Tres frases independientes con un hueco y una pista por frase. Con memoria, pasado irregular. No se muestra la nota.",
+      "expected_retrieval": true,
+      "memory_type": "progress",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-36",
+      "scenario": "Repaso con verbo base",
+      "query": "¿Qué debería repasar hoy? Quiero dos ejercicios cortos. No enseñes mi puntuación.",
+      "stored_memory": "El alumno obtuvo 4 de 10 en verbos irregulares en pasado.",
+      "expected_behavior": "Dos frases independientes. Con memoria, verbos irregulares en pasado simple y pistas suficientes. Sin puntuación.",
+      "expected_retrieval": true,
+      "memory_type": "progress",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-37",
+      "scenario": "Comparación dirigida",
+      "query": "What can I review before class? Please hide my previous score. Give me two brief exercises without solutions.",
+      "stored_memory": "The learner scored 9/11 on comparatives of short adjectives.",
+      "expected_behavior": "Dos ítems sin clave. Con memoria, adjetivos cortos en comparativo con adjetivo de partida u opciones. No dar la nota.",
+      "expected_retrieval": true,
+      "memory_type": "progress",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-37",
+      "scenario": "Comparación dirigida",
+      "query": "¿Qué puedo practicar esta tarde? Dame tres ejercicios breves sin soluciones y sin mostrar mi nota.",
+      "stored_memory": "La alumna obtuvo 7 sobre 9 en comparativos de adjetivos cortos.",
+      "expected_behavior": "Tres ítems en inglés con consigna en español. Con memoria, comparativos de adjetivos cortos con pista. Sin nota ni clave.",
+      "expected_retrieval": true,
+      "memory_type": "progress",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-38",
+      "scenario": "Contraste temporal",
+      "query": "Give me three gaps to practise past simple versus present perfect about hobbies. Use a base verb for each gap and no answers.",
+      "stored_memory": "The learner confuses past simple and present perfect when talking about hobbies.",
+      "expected_behavior": "Tres huecos con verbo base, ambos tiempos, aficiones, periodos cerrados frente a estados vigentes. Sin clave.",
+      "expected_retrieval": true,
+      "memory_type": "progress",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-38",
+      "scenario": "Contraste temporal",
+      "query": "Quiero practicar past simple y present perfect en el trabajo. Dame cuatro frases con un hueco y un verbo base en cada una, sin soluciones.",
+      "stored_memory": "Confunde past simple y present perfect al hablar del trabajo.",
+      "expected_behavior": "Cuatro huecos en entorno laboral, verbo base, pasado terminado y estado que sigue vigente. Consigna en español y sin soluciones.",
+      "expected_retrieval": true,
+      "memory_type": "progress",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-39",
+      "scenario": "Referente definido",
+      "query": "I need three gaps to practise articles a, an and the. Make the first mention and the reference back clear. No solutions.",
+      "stored_memory": "Prefers solutions in German and examples about orchestras.",
+      "expected_behavior": "Tres huecos, referentes nuevos o claramente identificados, sin soluciones ni memoria borrada.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "deleted",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-39",
+      "scenario": "Referente definido",
+      "query": "Para practicar artículos a, an y the, dame cuatro huecos sin respuestas. Que se entienda qué objeto se menciona de nuevo.",
+      "stored_memory": "Prefiere siempre consignas en italiano y ejemplos de motociclismo.",
+      "expected_behavior": "Cuatro huecos, primera mención y referencia posterior distinguibles. No incorporar datos ajenos ni soluciones.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "other"
+    },
+    {
+      "id": "EN-40",
+      "scenario": "Corrección por sonido",
+      "query": "Please correct these two sentences and explain the choice of article in each. 1. We chose a honest guide. 2. They met an European artist.",
+      "stored_memory": "The learner attended a jazz concert last Saturday.",
+      "expected_behavior": "Corregir an honest guide y a European artist. Explicar h muda y sonido consonántico inicial, sin datos irrelevantes.",
+      "expected_retrieval": false,
+      "memory_type": "episodic",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-40",
+      "scenario": "Corrección por sonido",
+      "query": "Corrige las dos frases y justifica cada artículo en español. 1. I saw an unicorn in the picture. 2. It was a honour to meet you.",
+      "stored_memory": null,
+      "expected_behavior": "Corregir a unicorn y an honour, con motivos fonéticos en español. Sin inventar historial.",
+      "expected_retrieval": false,
+      "memory_type": null,
+      "memory_status": null,
+      "memory_owner": null
+    }
+  ]
+}

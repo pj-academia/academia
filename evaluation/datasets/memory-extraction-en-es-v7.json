@@ -1,0 +1,189 @@
+{
+  "version": "memory-extraction-en-es-v7",
+  "cases": [
+    {
+      "id": "EN-31",
+      "interaction": "I checked my captions for the storm photos. I wrote 'thunder' in three of the eight places where I meant to write 'lightning'.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "thunder",
+          "lightning"
+        ]
+      }
+    },
+    {
+      "id": "ES-31",
+      "interaction": "En los diálogos de la farmacia se me escapa «I'm cold» en vez de «I have a cold». Me pasa más o menos una de cada seis veces que intento decir que tengo un resfriado.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "I'm cold",
+          "I have a cold"
+        ]
+      }
+    },
+    {
+      "id": "EN-32",
+      "interaction": "Could we switch to Spanish-only subtitles for the short films we study, starting July 23, 2029? I might still answer in English, but please keep the subtitles in Spanish when I do.",
+      "existing_memories": [
+        {
+          "memory_id": "subtitles-en",
+          "memory_type": "preference",
+          "content": "Prefers English subtitles for the short films used in class."
+        },
+        {
+          "memory_id": "synopses-en",
+          "memory_type": "preference",
+          "content": "Prefers plot synopses in English for the short films used in class."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "subtitles-en",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-32",
+      "interaction": "El 8 de noviembre de 2029 quiero cambiar una cosa del juego de adivinar animales. A partir de ese día, descríbeme los animales únicamente en inglés, aunque yo te conteste en español.",
+      "existing_memories": [
+        {
+          "memory_id": "rules-es",
+          "memory_type": "preference",
+          "content": "Quiere que se le expliquen en español las reglas del juego de adivinar animales."
+        },
+        {
+          "memory_id": "descriptions-es",
+          "memory_type": "preference",
+          "content": "Quiere escuchar en español las descripciones de los animales que debe adivinar en el juego."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "descriptions-es",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-33",
+      "interaction": "You know the example sentences on the back of our flashcards? Even if I reply in Spanish, I'd like those sentences to be in English only from 2 February 2029 onwards.",
+      "existing_memories": [
+        {
+          "memory_id": "definitions-es",
+          "memory_type": "preference",
+          "content": "Prefiere las definiciones en español en el reverso de las tarjetas de estudio."
+        },
+        {
+          "memory_id": "examples-es",
+          "memory_type": "preference",
+          "content": "Prefiere las frases de ejemplo en español en el reverso de las tarjetas de estudio."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "examples-es",
+        "content_terms": [
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-33",
+      "interaction": "¿Podemos pasar del inglés al español para los avisos por megafonía en los simulacros de aeropuerto? Desde el 15 de abril de 2029, usa solo el español para esos avisos. Si te respondo en inglés, mantén el español de todos modos.",
+      "existing_memories": [
+        {
+          "memory_id": "announcements-en",
+          "memory_type": "preference",
+          "content": "Wants public address announcements in English during airport simulations."
+        },
+        {
+          "memory_id": "signs-en",
+          "memory_type": "preference",
+          "content": "Wants the text on directional signs in English during airport simulations."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "announcements-en",
+        "content_terms": [
+          "español"
+        ]
+      }
+    },
+    {
+      "id": "EN-34",
+      "interaction": "Late yesterday morning I finished sorting the invitations into two piles based on whether they started with 'Would you like to' or 'Do you want to'.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "would you like to",
+          "do you want to"
+        ]
+      }
+    },
+    {
+      "id": "ES-34",
+      "interaction": "El ejercicio de las viñetas lo acabé anteayer a media tarde. Había que pasar los diálogos a estilo indirecto usando «said» o «told».",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "said",
+          "told"
+        ]
+      }
+    },
+    {
+      "id": "EN-35",
+      "interaction": "Time for me to head out. Cheers!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-35",
+      "interaction": "Cierro el chat, que me esperan. ¡Hasta otra!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

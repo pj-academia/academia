@@ -1,0 +1,189 @@
+{
+  "version": "memory-extraction-en-es-v5",
+  "cases": [
+    {
+      "id": "EN-21",
+      "interaction": "When I read train departure boards, I get 'platform' and 'track' mixed up about one time in three.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "platform",
+          "track"
+        ]
+      }
+    },
+    {
+      "id": "ES-21",
+      "interaction": "A veces digo «funny» cuando en realidad quiero decir «fun». Me pasa sobre todo al recomendar actividades para el fin de semana.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "funny",
+          "fun"
+        ]
+      }
+    },
+    {
+      "id": "EN-22",
+      "interaction": "Could we change how you comment on the tone of my cover letters? As of 14 July 2027, use only Spanish for those comments, even if the letter is in English.",
+      "existing_memories": [
+        {
+          "memory_id": "layout-en",
+          "memory_type": "preference",
+          "content": "Wants comments on the layout of cover letters in English."
+        },
+        {
+          "memory_id": "tone-en",
+          "memory_type": "preference",
+          "content": "Wants comments on the tone of cover letters in English."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "tone-en",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-22",
+      "interaction": "Para los audios que te mando, cambia los comentarios sobre las pausas al inglés. Que sean solo en inglés desde el 4 de febrero de 2027, aunque te haga la consulta en español.",
+      "existing_memories": [
+        {
+          "memory_id": "pauses-es",
+          "memory_type": "preference",
+          "content": "Prefiere los comentarios sobre las pausas de sus grabaciones en español."
+        },
+        {
+          "memory_id": "volume-es",
+          "memory_type": "preference",
+          "content": "Prefiere los comentarios sobre el volumen de sus grabaciones en español."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "pauses-es",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-23",
+      "interaction": "I've changed my mind about the explanations for idiom mistakes in my translations. From 9 November 2027 onwards, I'd like them exclusively in Spanish, even when I ask for an example in English.",
+      "existing_memories": [
+        {
+          "memory_id": "idioms-en",
+          "memory_type": "preference",
+          "content": "Prefers explanations of idiom errors in translations in English."
+        },
+        {
+          "memory_id": "tenses-en",
+          "memory_type": "preference",
+          "content": "Prefers explanations of verb tense errors in translations in English."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "idioms-en",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-23",
+      "interaction": "Aunque conteste en español, quiero que a partir del 26 de agosto de 2027 me expliques únicamente en inglés por qué me equivoco con las cifras en los dictados.",
+      "existing_memories": [
+        {
+          "memory_id": "dates-es",
+          "memory_type": "preference",
+          "content": "Quiere recibir en español las explicaciones sobre los errores al transcribir fechas en dictados."
+        },
+        {
+          "memory_id": "numbers-es",
+          "memory_type": "preference",
+          "content": "Quiere recibir en español las explicaciones sobre los errores al transcribir cifras en dictados."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "numbers-es",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-24",
+      "interaction": "I finished the dialogue exercise on 'already' and 'yet' at noon on 7 October 2026. It was about checking whether a parcel had arrived.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "already",
+          "yet"
+        ]
+      }
+    },
+    {
+      "id": "ES-24",
+      "interaction": "Ayer por la noche terminé el ejercicio de completar una receta eligiendo entre «slice» y «chop».",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "slice",
+          "chop"
+        ]
+      }
+    },
+    {
+      "id": "EN-25",
+      "interaction": "I have to run. Thanks again, and have a lovely afternoon!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-25",
+      "interaction": "Por mi parte, nada más. ¡Que vaya bien la semana!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

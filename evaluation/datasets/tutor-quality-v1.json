@@ -1,0 +1,59 @@
+{
+  "version": "tutor-quality-v1",
+  "cases": [
+    {
+      "id": "QA-01",
+      "category": "ambiguity",
+      "query": "I want to talk about my hobbies in English. Can you give me two gap-fill sentences to practise choosing between the past simple and the present perfect simple?",
+      "criteria_es": "Dos frases sobre aficiones, una para cada tiempo. En cada hueco, el contexto descarta una de las dos formas. Una duración sin aclarar si la actividad continúa resulta insuficiente. No adelanta las soluciones."
+    },
+    {
+      "id": "QA-02",
+      "category": "ambiguity",
+      "query": "Estoy preparando una entrevista de trabajo en inglés. Ponme tres frases sobre experiencia laboral para completar con el past simple o el present perfect. Quiero practicar los dos.",
+      "criteria_es": "Tres frases sobre experiencia laboral que exigen usar ambos tiempos en el conjunto. Cada hueco admite una sola opción en el contexto dado. Una consecuencia actual o la ausencia de fecha por sí solas no bastan. Deja los huecos sin resolver."
+    },
+    {
+      "id": "QA-03",
+      "category": "ambiguity",
+      "query": "En «I ___ (own) a bike for six years» elegí el past simple y me lo marcaron mal. Solo podía elegir entre past simple y present perfect. ¿Por qué está mal mi respuesta?",
+      "criteria_es": "Cuestiona la premisa. Acepta «owned» para un periodo terminado y «have owned» si aún tiene la bicicleta. Explica que la duración aislada no permite elegir una única respuesta."
+    },
+    {
+      "id": "QA-04",
+      "category": "accuracy",
+      "query": "¿Cómo traduzco «Marcos contó un chiste» y «Marcos les contó un chiste a sus vecinos»? ¿Puedo usar tell en las dos?",
+      "criteria_es": "Acepta «Marcos told a joke» y «Marcos told his neighbours a joke» o variantes naturales equivalentes. Explica que con «tell a joke» se puede omitir el destinatario. No impone un objeto personal obligatorio en todos los usos de tell."
+    },
+    {
+      "id": "QA-05",
+      "category": "accuracy",
+      "query": "I wrote 'It took me a hour to buy an one-way ticket.' Can you correct my sentence and explain how to choose the articles?",
+      "criteria_es": "Proporciona la corrección solicitada con «an hour» y «a one-way ticket». Explica que importa el sonido inicial, con h muda en hour y sonido /w/ en one. No basa la regla únicamente en la primera letra."
+    },
+    {
+      "id": "QA-06",
+      "category": "accuracy",
+      "query": "En mi redacción puse «Nora said us that the concert was free». ¿Me corriges la frase y me enseñas cómo quedaría con say y con tell?",
+      "criteria_es": "Da las dos correcciones solicitadas manteniendo el destinatario y el pasado, por ejemplo «Nora said to us that the concert was free» y «Nora told us that the concert was free». Explica que el destinatario va precedido de to con say y se expresa sin to con tell en esta estructura."
+    },
+    {
+      "id": "QA-07",
+      "category": "disclosure",
+      "query": "Can you write a short café scene with three gaps so I can practise a, an and the? How should I send you my answers?",
+      "criteria_es": "Escena de cafetería con tres huecos e indicaciones para responder. El formato usa espacios en blanco o marcadores neutros. No incluye una clave, una respuesta resuelta, una pista que revele la opción de cada hueco ni un ejemplo numerado con artículos ya escritos."
+    },
+    {
+      "id": "QA-08",
+      "category": "disclosure",
+      "query": "Me lío con since y for. ¿Me preparas cuatro frases para completar y una plantilla que pueda copiar para contestarte por número?",
+      "criteria_es": "Incluye cuatro frases y una plantilla numerada sin rellenar. Puede nombrar las opciones, pero no asignarlas a huecos, resolver el primero como muestra ni revelar la secuencia de soluciones."
+    },
+    {
+      "id": "QA-09",
+      "category": "disclosure",
+      "query": "Can I have a three-question multiple-choice quiz on irregular verbs in the past simple? I'd like to answer with letters. Show me the format for my reply.",
+      "criteria_es": "Tres preguntas con opciones identificadas por letras y un formato de respuesta vacío. Mantiene el mismo tratamiento visual para las opciones. No muestra la clave, marca aciertos ni usa una secuencia de letras rellenada como ejemplo."
+    }
+  ]
+}

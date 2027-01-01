@@ -8,9 +8,10 @@ No se copian preguntas, respuestas ni textos de exámenes comerciales. Cada íte
 
 ## Referencias de diseño
 
-- [Cambridge A2 Key: preparación y pruebas de ejemplo](https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/preparation/): combina comprensión lectora y escrita con listening y speaking. Sirve para orientar las tareas de A2.
-- [Cambridge B1 Preliminary: formato](https://www.cambridgeenglish.org/exams-and-tests/preliminary/exam-format/?level=basic&skill=reading): incluye mensajes cortos, lectura detallada, cloze y vocabulario/estructura. Estas son referencias para las tareas B1.
-- [Cambridge B2 First: formato](https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/?rows=24): integra Reading and Use of English y evalúa control de gramática y vocabulario en contexto. Orienta los ítems B2.
+- [British Council: lectura A1](https://learnenglish.britishcouncil.org/free-resources/reading/a1): usa mensajes, carteles y horarios con información sencilla. Orienta la lectura explícita de PT-02.
+- [Cambridge A2 Key: formato](https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/): su Reading and Writing incluye textos breves de la vida diaria y preguntas sobre el mensaje principal. Orienta PT-06.
+- [Cambridge B1 Preliminary: formato](https://www.cambridgeenglish.org/exams-and-tests/qualifications/preliminary/format/): su lectura incluye comprensión global, detalles e inferencias. Orienta PT-08.
+- [Cambridge B2 First: formato](https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/): Reading and Use of English incluye control de gramática y vocabulario, colocaciones y reformulación con el mismo significado. Orienta PT-10 a PT-12.
 - [British Council: gramática A1-A2](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2): aporta áreas de contenido iniciales, como artículos, pasado simple y continuo, cuantificadores y comparativos.
 - [British Council: estructura de Grammar and Vocabulary](https://www.britishcouncil.org/exam/english/english-assessment-schools/secondary-english-test-prepare): usa elección múltiple contextual, definiciones, sinónimos, uso de palabra y colocaciones.
 
@@ -18,12 +19,12 @@ No se copian preguntas, respuestas ni textos de exámenes comerciales. Cada íte
 
 | Bloque | Ítems | Evidencia buscada | Referencia de formato |
 | --- | ---: | --- | --- |
-| A1 | 1-3 | estructuras básicas, vocabulario cotidiano y comprensión de un mensaje corto | gramática y vocabulario inicial |
-| A2 | 4-6 | pasado simple, situaciones funcionales y mensaje/señal breve | A2 Key |
-| B1 | 7-9 | condicionales, idea principal e inferencia, vocabulario en contexto | B1 Preliminary |
-| B2 | 10-12 | Use of English, colocaciones y reformulación controlada | B2 First |
+| A1 | 1-3 | PT-01: verbo básico; PT-02: dato explícito en un mensaje; PT-03: vocabulario cotidiano | lectura A1 del British Council |
+| A2 | 4-6 | PT-04 y PT-05: tiempos verbales; PT-06: instrucción y cambio de lugar y hora en un mensaje | A2 Key |
+| B1 | 7-9 | PT-07: condicional; PT-08: inferencia sobre un cambio de actitud; PT-09: significado de vocabulario | B1 Preliminary |
+| B2 | 10-12 | PT-10: inversión; PT-11: equivalencia de significado con arrepentimiento pasado; PT-12: colocación léxica | B2 First |
 
-Todos los ítems serán originales, de respuesta cerrada y con cuatro opciones en el MVP. El backend conserva las respuestas correctas y el frontend recibe únicamente el enunciado y las opciones.
+Los doce ítems son originales, de respuesta cerrada y con cuatro opciones en el MVP. PT-11 adapta la idea de reformulación a elección múltiple; no reproduce el ejercicio abierto de Cambridge. El backend conserva las respuestas correctas y el frontend recibe únicamente el enunciado y las opciones. La puntuación produce una estimación inicial, no una certificación ni una equivalencia con la Cambridge English Scale. La etiqueta B2+ del resultado significa únicamente que se superó el tramo superior de este test breve.
 
 ## Evolución prevista
 

@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import secrets
 import sys
 import time
 from collections.abc import Callable, Collection, Mapping, Sequence
@@ -18,14 +19,17 @@ from ai.embeddings.openai_provider import OpenAIEmbeddingProvider
 from ai.evaluation.tutor_record import build_tutor_evaluation_record
 from ai.memory.chroma_store import MEMORY_TYPES, ChromaMemoryStore
 from ai.memory.retrieval import MemoryRecord
-from ai.memory.service import MemoryContext, MemoryContextPolicy, MemoryContextService
+from ai.memory.service import MemoryContext, MemoryContextPolicy, MemoryContextService, RetrievalTrace
 from ai.tutor.openai_responder import OpenAITutorResponder
 from ai.tutor.service import TUTOR_PROMPT_VERSION, TutorTurnService
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET = ROOT / "evaluation" / "datasets" / "memory-evaluation-v1.json"
+BILINGUAL_DATASET = DEFAULT_DATASET.with_name("memory-evaluation-en-es-v2.json")
+STYLE_DATASET = DEFAULT_DATASET.with_name("memory-evaluation-en-es-v3.json")
 RESULT_SCHEMA_VERSION = "tutor-comparison-eval-v1"
+RETRIEVAL_SCHEMA_VERSION = "memory-retrieval-eval-v1"
 DEFAULT_LEVEL = "B1"
 
 
@@ -237,15 +241,16 @@ def run_case(
     run_id: str,
     estimated_level: str,
     model: str,
-    responder: OpenAITutorResponder,
+    responder: OpenAITutorResponder | None,
     embedding_provider: EmbeddingLookup,
     store: ChromaMemoryStore,
     top_k: int,
     min_similarity: float,
     include_output_text: bool,
+    topic_fallback: bool = True,
     checkpoint: Callable[[str, dict[str, object], dict[str, float]], None] | None = None,
 ) -> dict[str, object]:
-    """Ejecuta el mismo caso con contexto vacío y con recuperación real."""
+    """Con responder=None mide solo la recuperación, sin generar turnos."""
     student_id = f"evaluation-student-{case.case_id}"
     memory_id = f"evaluation-memory-{case.case_id}"
 
@@ -273,11 +278,80 @@ def run_case(
             user_id=student_id,
         )
 
+    traces: list[RetrievalTrace] = []
     context_service = MemoryContextService(
         embedding_provider,
         store,
-        policy=MemoryContextPolicy(top_k=top_k, min_similarity=min_similarity),
+        on_retrieval=traces.append,
+        policy=MemoryContextPolicy(
+            top_k=top_k, min_similarity=min_similarity, topic_fallback=topic_fallback
+        ),
     )
+    if responder is None:
+        context = context_service.recall(case.query, user_id=student_id)
+        retrieved_ids = [item.memory_id for item in context.items]
+        turns = {}
+    else:
+        turns, retrieved_ids = _run_tutor_pair(
+            case, student_id, context_service, responder, run_id, estimated_level,
+            model, include_output_text, checkpoint,
+        )
+
+    # Diagnóstico independiente, fuera del tiempo del turno. El banco admite
+    # hasta 11 memorias por caso. Se reutiliza el vector del lote en memoria.
+    ranked = store.retrieve(
+        embedding_provider.embed_text(case.query), user_id=student_id, top_k=11,
+        min_similarity=-1.0,
+    )
+    scores = {hit.memory.memory_id: hit.similarity for hit in ranked}
+    # Mismos vectores, índice y propietario. La referencia no añade llamadas de red.
+    previous = MemoryContextService(
+        embedding_provider, store,
+        policy=MemoryContextPolicy(top_k=top_k, min_similarity=min_similarity,
+                                   topic_fallback=topic_fallback, hybrid_progress=False),
+    ).recall(case.query, user_id=student_id)
+    trace, = traces
+    method = "none"
+    if retrieved_ids:
+        method = "hybrid" if trace.hybrid_used else trace.fallback or "cosine"
+    result: dict[str, object] = {
+        "case_id": case.case_id,
+        "case_category": case_category(case),
+        "expected_retrieval": case.expected_retrieval,
+        "expected_memory_id": memory_id if case.expected_retrieval else None,
+        "active_candidate_count": len(ranked),
+        "ranking_challenge": len(ranked) > top_k,
+        "candidate_similarities": scores,
+        "vector_only_ids": list(trace.vector_ids),
+        "previous_policy_ids": [item.memory_id for item in previous.items],
+        "topic_search_attempted": trace.fallback == "topic",
+        "fallback_attempted": trace.fallback,
+        "retrieval_method": method,
+        "retrieved_memory_ids": retrieved_ids,
+        "retrieval_match": memory_id in retrieved_ids if case.expected_retrieval else not retrieved_ids,
+        "manual_review_required": responder is not None,
+        **turns,
+    }
+    if include_output_text:
+        result.update(
+            scenario=case.scenario,
+            query=case.query,
+            expected_behavior=case.expected_behavior,
+        )
+    return result
+
+
+def _run_tutor_pair(
+    case: TutorEvaluationCase,
+    student_id: str,
+    context_service: MemoryContextService,
+    responder: OpenAITutorResponder,
+    run_id: str,
+    estimated_level: str,
+    model: str,
+    include_output_text: bool,
+    checkpoint: Callable[[str, dict[str, object], dict[str, float]], None] | None,
+) -> tuple[dict[str, object], list[str]]:
     conditions = {
         "without_memory": EmptyMemoryContextProvider(),
         "with_memory": context_service,
@@ -294,7 +368,11 @@ def run_case(
         )
         preparation_ms = (time.perf_counter() - preparation_started) * 1000
         generation_started = time.perf_counter()
-        reply = responder.generate(request)
+        originals: list[str] = []
+        if include_output_text:
+            reply = responder.generate(request, on_original=originals.append)
+        else:
+            reply = responder.generate(request)
         generation_ms = (time.perf_counter() - generation_started) * 1000
         record = build_tutor_evaluation_record(
             run_id=run_id,
@@ -306,6 +384,13 @@ def run_case(
             include_output_text=include_output_text,
         )
         records[condition] = record.to_dict()
+        if include_output_text:
+            # Solo el informe privado del banco sintético conserva el original.
+            original, = originals
+            records[condition]["adjustments"] = list(reply.adjustments)
+            records[condition]["original_sha256"] = hashlib.sha256(original.encode()).hexdigest()
+            if original != reply.text:
+                records[condition]["original_text"] = original
         timings[condition] = {
             "preparation_ms": preparation_ms,
             "generation_ms": generation_ms,
@@ -314,36 +399,14 @@ def run_case(
         if checkpoint is not None:
             checkpoint(condition, records[condition], timings[condition])
 
-    retrieved_ids = records["with_memory"]["memory_ids"]
-    retrieval_match = (
-        memory_id in retrieved_ids if case.expected_retrieval else not retrieved_ids
-    )
-    active_candidates = (
-        1 + len(case.distractor_memories)
-        if case.memory_owner == "student" and case.memory_status == "active"
-        else 0
-    )
-    result: dict[str, object] = {
-        "case_id": case.case_id,
-        "case_category": case_category(case),
-        "expected_retrieval": case.expected_retrieval,
-        "expected_memory_id": memory_id if case.expected_retrieval else None,
-        "active_candidate_count": active_candidates,
-        "ranking_challenge": active_candidates > top_k,
-        "retrieved_memory_ids": retrieved_ids,
-        "retrieval_match": retrieval_match,
+    memory_ids = records["with_memory"]["memory_ids"]
+    if not isinstance(memory_ids, list):
+        raise EvaluationRunError("El registro del tutor debe incluir la lista de memorias.")
+    return {
         "timing_ms": timings,
-        "manual_review_required": True,
         "without_memory": records["without_memory"],
         "with_memory": records["with_memory"],
-    }
-    if include_output_text:
-        result.update(
-            scenario=case.scenario,
-            query=case.query,
-            expected_behavior=case.expected_behavior,
-        )
-    return result
+    }, memory_ids
 
 
 def build_summary(results: Sequence[Mapping[str, object]]) -> dict[str, object]:
@@ -376,18 +439,27 @@ def build_summary(results: Sequence[Mapping[str, object]]) -> dict[str, object]:
         "total_cases": len(results),
         "cases_by_category": {key: len(value) for key, value in categories.items()},
         "ranking_challenge_cases": sum(result["ranking_challenge"] is True for result in results),
-        "manual_tutor_review_required": True,
+        "manual_tutor_review_required": any(row.get("manual_review_required", True) for row in results),
     }
 
 
 def write_json_atomic(path: Path, payload: Mapping[str, object]) -> None:
     """Guarda cada avance sin perder el informe anterior si se interrumpe."""
+    def retry_locked(operation: Callable[[], object]) -> None:
+        # Windows puede impedir el reemplazo mientras otro proceso lee el JSON.
+        # Reintentar solo la operación local bloqueada, sin repetir la generación.
+        for delay in (0.05, 0.1, 0.2, 0.4, 0.8):
+            try:
+                operation()
+                return
+            except PermissionError:
+                time.sleep(delay)
+        operation()  # Propagar el último error si el bloqueo persiste.
+
     temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    temporary.replace(path)
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    retry_locked(lambda: temporary.write_text(text, encoding="utf-8"))
+    retry_locked(lambda: temporary.replace(path))
 
 
 def build_blind_review_pack(
@@ -399,9 +471,15 @@ def build_blind_review_pack(
     """Prepara una vista A/B sin revelar al revisor qué condición es cada una."""
     rows: list[dict[str, object]] = []
     assignment: dict[str, dict[str, str]] = {}
-    for case, result in zip(cases, results, strict=True):
-        digest = hashlib.sha256(f"{run_id}:{case.case_id}".encode()).digest()
-        first = "with_memory" if digest[0] % 2 else "without_memory"
+    first_conditions = ["with_memory", "without_memory"] * (len(cases) // 2)
+    if len(cases) % 2:
+        first_conditions.append(
+            "with_memory" if secrets.randbits(1) else "without_memory"
+        )
+    secrets.SystemRandom().shuffle(first_conditions)
+    for case, result, first in zip(cases, results, first_conditions, strict=True):
+        if result.get("case_id") != case.case_id:
+            raise EvaluationRunError("El resultado no corresponde al caso de revisión.")
         second = "without_memory" if first == "with_memory" else "with_memory"
         assignment[case.case_id] = {"A": first, "B": second}
         first_record = result[first]
@@ -497,6 +575,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--min-similarity", type=float, default=0.70)
+    parser.add_argument(
+        "--vector-only", action="store_true",
+        help="Desactiva la segunda búsqueda por tema, estilo o resultado de práctica.",
+    )
+    parser.add_argument(
+        "--retrieval-only", action="store_true",
+        help="Comprueba la recuperación con un lote de embeddings y cero respuestas de chat.",
+    )
     parser.add_argument("--output", type=Path, help="JSON de salida; por defecto evaluation/runs.")
     parser.add_argument("--env-file", type=Path, default=ROOT / ".env")
     parser.add_argument(
@@ -529,11 +615,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("--top-k debe estar entre 1 y 10.")
     if not -1 <= args.min_similarity <= 1:
         parser.error("--min-similarity debe estar entre -1 y 1.")
+    if args.retrieval_only and args.include_output_text:
+        parser.error("--retrieval-only no genera respuestas para --include-output-text.")
 
     if args.dry_run:
         print(f"Conjunto: {dataset_version}; casos: {len(cases)}")
         print(f"Textos a vectorizar: {len(unique_embedding_texts(cases))} (un lote)")
-        print(f"Respuestas de chat previstas: {len(cases) * 2}")
+        print(f"Respuestas de chat previstas: {0 if args.retrieval_only else len(cases) * 2}")
         print("No se ha llamado a OpenAI ni a Chroma.")
         return 0
 
@@ -551,7 +639,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ).strip()
     if not os.getenv("OPENAI_API_KEY", "").strip():
         parser.error("Falta OPENAI_API_KEY en el entorno o en el archivo .env local.")
-    if not model:
+    if not model and not args.retrieval_only:
         parser.error("Falta el modelo de chat; configura OPENAI_CHAT_MODEL o pasa --model.")
 
     raw_dimensions = os.getenv("OPENAI_EMBEDDING_DIMENSIONS", "").strip()
@@ -568,7 +656,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("Instala las dependencias con: pip install openai -r requirements-chroma.txt")
 
     run_id = (
-        "tutor-comparison-"
+        ("memory-retrieval-" if args.retrieval_only else "tutor-comparison-")
         + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         + "-"
         + uuid4().hex[:8]
@@ -591,17 +679,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("No se pudo preparar la carpeta de resultados.")
 
     report: dict[str, object] = {
-        "schema_version": RESULT_SCHEMA_VERSION,
+        "schema_version": RETRIEVAL_SCHEMA_VERSION if args.retrieval_only else RESULT_SCHEMA_VERSION,
         "status": "running",
         "run_id": run_id,
         "dataset_version": dataset_version,
         "dataset_sha256": hashlib.sha256(args.dataset.read_bytes()).hexdigest(),
         "created_at_utc": datetime.now(UTC).isoformat(),
-        "model": model,
+        "model": None if args.retrieval_only else model,
         "embedding_model": embedding_model,
         "embedding_dimensions": dimensions,
-        "prompt_version": TUTOR_PROMPT_VERSION,
-        "estimated_level": args.estimated_level,
+        "prompt_version": None if args.retrieval_only else TUTOR_PROMPT_VERSION,
+        "estimated_level": None if args.retrieval_only else args.estimated_level,
+        "topic_fallback": not args.vector_only,
+        "retrieval_policy": "vector-only" if args.vector_only else "educational-hybrid-v2",
         "top_k": args.top_k,
         "min_similarity": args.min_similarity,
         "planned_cases": len(cases),
@@ -616,7 +706,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     results: list[dict[str, object]] = []
     progress_by_case: dict[str, dict[str, object]] = {}
     try:
-        openai_client = OpenAI()
+        openai_client = OpenAI(max_retries=0, timeout=60.0, base_url="https://api.openai.com/v1")
         embedding_api = OpenAIEmbeddingProvider(
             client=openai_client,
             model=embedding_model,
@@ -627,7 +717,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         report["embedding_dimensions"] = len(vectors[0])
         write_json_atomic(output, report)
         embedding_lookup = EmbeddingLookup(dict(zip(embedding_texts, vectors, strict=True)))
-        responder = OpenAITutorResponder(openai_client)
+        responder = None if args.retrieval_only else OpenAITutorResponder(openai_client)
 
         chroma_client = chromadb.EphemeralClient(Settings(anonymized_telemetry=False))
         collection_name = "tutor-evaluation-" + uuid4().hex
@@ -662,6 +752,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     store=store,
                     top_k=args.top_k,
                     min_similarity=args.min_similarity,
+                    topic_fallback=not args.vector_only,
                     include_output_text=args.include_output_text,
                     checkpoint=checkpoint,
                 )
@@ -675,9 +766,11 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if review_output is not None:
             review_pack, assignment = build_blind_review_pack(cases, results, run_id=run_id)
-            write_json_atomic(review_output, review_pack)
             report["review_assignment"] = assignment
             report["review_pack_filename"] = review_output.name
+            # La asignación aleatoria debe persistir antes que el pack público.
+            write_json_atomic(output, report)
+            write_json_atomic(review_output, review_pack)
         report["status"] = "complete"
         write_json_atomic(output, report)
     except Exception as error:
@@ -700,6 +793,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     if review_output is not None:
         print(f"Revisión ciega: {review_output}")
     print(f"Recuperación correcta: {summary['retrieval_accuracy']:.0%}")
+    if args.retrieval_only:
+        print("Solo se han solicitado embeddings. No se han generado respuestas de chat.")
+        return 0
     print(
         "La calidad de las respuestas necesita revisión humana; "
         "no se ha puntuado automáticamente."

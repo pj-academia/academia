@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 
 from ai.learning_path.practice import (
-    build_activity,
+    build_practice_session,
     evaluate_answers,
     load_exercise_bank,
     public_activity,
@@ -13,7 +13,6 @@ from ai.learning_path.practice import (
 from ai.learning_path.service import (
     LearnerSnapshot,
     PracticeEvidence,
-    build_daily_mission,
     record_mission_result,
 )
 
@@ -34,9 +33,8 @@ def main() -> int:
             ),
         ),
     )
-    mission = build_daily_mission(snapshot, today)
     bank = load_exercise_bank()
-    activity = build_activity(mission, bank=bank)
+    mission, activity = build_practice_session(snapshot, today, bank=bank)
 
     print("Misión:", mission.title_es)
     print("Por qué:", mission.reason_es)
@@ -70,7 +68,9 @@ def main() -> int:
         total_answers=result.total_answers,
         completed_at=today,
     )
-    following = build_daily_mission(updated_snapshot, today + timedelta(days=1))
+    following, _ = build_practice_session(
+        updated_snapshot, today + timedelta(days=1), bank=bank
+    )
     print("Siguiente misión:", following.title_es)
     print("Contrato para el frontend:")
     print(public_activity(activity))

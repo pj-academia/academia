@@ -1,0 +1,189 @@
+{
+  "version": "memory-extraction-en-es-v8",
+  "cases": [
+    {
+      "id": "EN-36",
+      "interaction": "On the signs I made for our pretend zoo, I put 'quiet' in four of the nine spots that needed 'quite'. I counted only the places where I wanted to say 'quite', not all the words on the signs.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "quiet",
+          "quite"
+        ]
+      }
+    },
+    {
+      "id": "ES-36",
+      "interaction": "En los mensajes para pedir libros prestados digo «lend me» cuando quería decir «borrow from you». Me sucede aproximadamente dos de cada siete veces que intento pedir que me dejen un libro.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "lend me",
+          "borrow from you"
+        ]
+      }
+    },
+    {
+      "id": "EN-37",
+      "interaction": "For the recipe lessons, switch the ingredient labels to Spanish only on 6 May 2030. Even when I ask a question in English, those labels should stay in Spanish. Leave the cooking steps as they are.",
+      "existing_memories": [
+        {
+          "memory_id": "ingredients-en",
+          "memory_type": "preference",
+          "content": "Prefers ingredient labels in English for recipe lessons."
+        },
+        {
+          "memory_id": "steps-en",
+          "memory_type": "preference",
+          "content": "Prefers cooking steps in English for recipe lessons."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "ingredients-en",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-37",
+      "interaction": "En las visitas virtuales al museo, desde el 19 de septiembre de 2030 quiero que los títulos de los cuadros aparezcan solo en inglés. Si comento un cuadro en español, el título debe seguir en inglés. Las biografías se quedan como estaban.",
+      "existing_memories": [
+        {
+          "memory_id": "titles-es",
+          "memory_type": "preference",
+          "content": "Prefiere los títulos de los cuadros en español en las visitas virtuales al museo."
+        },
+        {
+          "memory_id": "biographies-es",
+          "memory_type": "preference",
+          "content": "Prefiere las biografías de los pintores en español en las visitas virtuales al museo."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "titles-es",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-38",
+      "interaction": "Starting 12 January 2030, use English alone for the clues in the crossword warm-ups. My answers may be in Spanish; that doesn't change the language I want for the clues. Keep the final explanations in their current language.",
+      "existing_memories": [
+        {
+          "memory_id": "clues-es",
+          "memory_type": "preference",
+          "content": "Prefiere las pistas en español en los crucigramas de calentamiento."
+        },
+        {
+          "memory_id": "solutions-es",
+          "memory_type": "preference",
+          "content": "Prefiere las explicaciones finales en español en los crucigramas de calentamiento."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "clues-es",
+        "content_terms": [
+          "english"
+        ]
+      }
+    },
+    {
+      "id": "ES-38",
+      "interaction": "A partir del 27 de junio de 2030, las preguntas de los simulacros de recepción de hotel las quiero exclusivamente en español. También cuando responda en inglés. No cambies el idioma de las correcciones al final.",
+      "existing_memories": [
+        {
+          "memory_id": "questions-en",
+          "memory_type": "preference",
+          "content": "Prefers questions in English for hotel reception role-plays."
+        },
+        {
+          "memory_id": "corrections-en",
+          "memory_type": "preference",
+          "content": "Prefers final corrections in English for hotel reception role-plays."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "questions-en",
+        "content_terms": [
+          "español"
+        ]
+      }
+    },
+    {
+      "id": "EN-39",
+      "interaction": "Yesterday just after lunch I completed the worksheet of lost-and-found notices. For every notice I had to underline either 'whose' or 'who's', depending on which made the sentence correct.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "whose",
+          "who's"
+        ]
+      }
+    },
+    {
+      "id": "ES-39",
+      "interaction": "Antes de ayer, a última hora de la noche, terminé la ficha de frases sobre planes de viaje. Tenía que unir cada comienzo con su final y usar «unless» o «provided that» en la frase completa.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "unless",
+          "provided that"
+        ]
+      }
+    },
+    {
+      "id": "EN-40",
+      "interaction": "That's me done chatting. Take care!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-40",
+      "interaction": "Me marcho. ¡Hasta la próxima!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

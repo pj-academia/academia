@@ -3,11 +3,30 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, replace
 from typing import Mapping, Protocol, Sequence
 
+from ai.credentials import contains_credential
+from ai.memory.fidelity import preserve_qualifiers
+from ai.memory.frequency import restore_counted_error
+from ai.memory.narrative import (
+    clarify_study_topic,
+    explanation_preference,
+    localized_reason,
+    narrative_language,
+    neutral_subject,
+)
+from ai.memory.preference_scope import (
+    AmbiguousPreference,
+    compare_preference_scope,
+    resolve_preference_target,
+    verify_preference_update,
+)
+from ai.memory.spanish import reported_substitution, spanish_fields
 
-MEMORY_EXTRACTION_PROMPT_VERSION = "memory-extraction-v2"
+
+MEMORY_EXTRACTION_PROMPT_VERSION = "memory-extraction-v8"
 MEMORY_ACTIONS = frozenset({"create", "update", "discard"})
 MEMORY_TYPES = frozenset({"semantic", "episodic", "preference", "progress"})
 MIN_MEMORY_CONFIDENCE = 0.70
@@ -50,6 +69,83 @@ class MemoryExtractionDecision:
     prompt_version: str = MEMORY_EXTRACTION_PROMPT_VERSION
 
 
+_EXCLUSIVE_LANGUAGE = re.compile(
+    r"(?:(?:a partir de ahora|en adelante|desde ahora|from now on),? )?"
+    r"(?:(?:expl[ií]came todo|quiero (?:las )?explicaciones|prefiero (?:las )?explicaciones)"
+    r" (?:solo|sólo|[uú]nicamente|exclusivamente) en (ingl[eé]s|espa[ñn]ol)"
+    r"|(?:explain everything|i want explanations|i prefer explanations)"
+    r" (?:only in|exclusively in) (english|spanish))[.!]?"
+)
+
+
+def _keep_language_scope(message: str, decision: MemoryExtractionDecision) -> MemoryExtractionDecision:
+    """Conserva «solo» cuando una preferencia global se resume como preferencia simple."""
+    if decision.memory_type != "preference" or not decision.content:
+        return decision
+    requested = _EXCLUSIVE_LANGUAGE.fullmatch(" ".join(message.casefold().split()))
+    if not requested:
+        return decision
+    name = requested[1] or requested[2]
+    spanish = name in {"español", "espanol", "spanish"}
+    language, english_name = ("español", "Spanish") if spanish else ("inglés", "English")
+    # No sobrescribir otras condiciones, negaciones ni instrucciones de un solo turno.
+    simple = (
+        rf"(?:(?:el (?:alumno|usuario|estudiante) )?(?:prefiere|quiere|pide)"
+        rf" (?:las )?explicaciones en {language}|"
+        rf"(?:(?:the )?(?:student|learner|user) )?(?:prefers|wants) explanations in {english_name})\.?"
+    )
+    if not re.fullmatch(simple, decision.content, re.I):
+        return decision
+    if requested[2]:
+        return replace(decision, content=f"The learner prefers explanations only in {english_name}.")
+    return replace(decision, content=f"Prefiere explicaciones solo en {language}.")
+
+
+_CONCEPT = r"([\w'-]+(?: [\w'-]+){0,4})"
+_REPORTED_PAIR = (
+    re.compile(rf"i always confuse {_CONCEPT} with {_CONCEPT}[.!]?"),
+    re.compile(rf"i always mix up {_CONCEPT} and {_CONCEPT}[.!]?"),
+    re.compile(rf"siempre confundo {_CONCEPT} (?:con|y) {_CONCEPT}[.!]?"),
+)
+_WEAK_SUMMARIES = (
+    re.compile(rf"(?:el estudiante |el alumno |la alumna |la estudiante )?"
+               rf"confunde con frecuencia {_CONCEPT} (?:con|y) {_CONCEPT}\.?", re.I),
+    re.compile(rf"(?:the learner |the student )?(?:often|frequently) confuses "
+               rf"{_CONCEPT} with {_CONCEPT}\.?", re.I),
+)
+
+
+def _concepts(pair: re.Match[str]) -> tuple[str, ...]:
+    # «The past simple» puede aparecer como «el past simple» o «past simple».
+    return tuple(
+        re.sub(r"^(?:the|el) (?=(?:past|present|future) )", "", term.casefold())
+        for term in pair.groups()
+    )
+
+
+def _keep_reported_frequency(
+    message: str, decision: MemoryExtractionDecision
+) -> MemoryExtractionDecision:
+    """Conserva la frecuencia declarada si ambos textos describen el mismo par."""
+    if decision.memory_type != "progress" or not decision.content:
+        return decision
+    source = _normalize_content(message)
+    for form in _REPORTED_PAIR:
+        pair = form.fullmatch(source)
+        if not pair:
+            continue
+        for pattern in _WEAK_SUMMARIES:
+            summary = pattern.fullmatch(decision.content)
+            if summary and _concepts(summary) == _concepts(pair):
+                if source.startswith("i "):
+                    return replace(decision, content=f"The learner always confuses {pair[1]} and {pair[2]}.")
+                # Mantener los términos del resumen validado y atribuir la frecuencia al alumno.
+                return replace(
+                    decision, content=f"Dice que siempre confunde {summary[1]} y {summary[2]}."
+                )
+    return decision
+
+
 class MemoryExtractionGenerator(Protocol):
     def generate(
         self,
@@ -89,7 +185,11 @@ class MemoryExtractionService:
         memories = self._validate_existing_memories(existing_memories)
         if type(source_blocked) is not bool:
             raise ValueError("source_blocked debe ser booleano.")
-        if source_blocked:
+        if source_blocked or contains_credential(message) or any(
+            contains_credential(value)
+            for item in memories
+            for value in (item.content, item.memory_id)
+        ):
             return MemoryExtractionDecision(
                 action="discard",
                 target_memory_id=None,
@@ -98,7 +198,10 @@ class MemoryExtractionService:
                 topic=None,
                 importance=None,
                 confidence=None,
-                reason="La fuente está bloqueada y no puede recrear una memoria.",
+                reason=(
+                    "La fuente está bloqueada y no puede recrear una memoria."
+                    if source_blocked else "Se ha detectado una posible credencial."
+                ),
             )
 
         raw_proposal = self.generator.generate(
@@ -106,8 +209,120 @@ class MemoryExtractionService:
             existing_memories=memories,
             prompt_version=MEMORY_EXTRACTION_PROMPT_VERSION,
         )
-        decision = parse_memory_extraction(raw_proposal)
-        return self._resolve_against_existing(decision, memories)
+        proposed = parse_memory_extraction(raw_proposal)
+        if proposed.action == "discard":
+            return self._localize_reason(message, proposed)
+        if proposed.memory_type == "preference":
+            if proposed.action == "update":
+                # Comprobar la autorización original antes de normalizar la preferencia.
+                self._resolve_against_existing(proposed, memories)
+            proposed = self._align_explanation(message, proposed, memories)
+        kind, content = preserve_qualifiers(
+            message, proposed.content, proposed.memory_type, creating=proposed.action == "create"
+        )
+        language = narrative_language(message)
+        if kind == "progress":
+            counted = restore_counted_error(message, content, language)
+            if counted:
+                content = counted
+                if language == "es" and narrative_language(proposed.topic) == "en":
+                    proposed = replace(proposed, topic="Confusión al indicar direcciones")
+        if language == "en":
+            content = neutral_subject(message, content)
+            proposed = replace(proposed, topic=clarify_study_topic(message, proposed.topic))
+        elif language == "es":
+            if kind == "progress" or (kind == "semantic" and proposed.action == "create"):
+                substitution = reported_substitution(message, content)
+                if substitution:
+                    kind, content = "progress", substitution
+            content, topic = spanish_fields(message, content, proposed.topic, kind)
+            if topic != proposed.topic:
+                _required_text(topic, "topic", 120)
+                if contains_credential(topic):
+                    raise MemoryExtractionError("El tema corregido contiene una posible credencial.")
+                proposed = replace(proposed, topic=topic)
+        # Resolver duplicados con el tipo definitivo, sin reclasificar una actualización.
+        decision = self._resolve_against_existing(replace(proposed, memory_type=kind), memories)
+        if content != proposed.content:
+            _required_text(content, "content", 600)
+            if contains_credential(content):
+                raise MemoryExtractionError("La corrección contiene una posible credencial.")
+        adjusted = replace(decision, content=content)
+        adjusted = _keep_reported_frequency(message, _keep_language_scope(message, adjusted))
+        if adjusted.memory_type == "preference" and memories:
+            adjusted = self._align_feedback_target(message, adjusted, memories)
+        if adjusted != decision and adjusted.action == "create":
+            adjusted = self._resolve_against_existing(adjusted, memories)
+        if proposed.action == "create" and adjusted.action == "update" and language == "en":
+            return replace(adjusted, reason="This matches an existing memory. Update it to avoid a duplicate.")
+        return self._localize_reason(message, adjusted)
+
+    @staticmethod
+    def _align_feedback_target(
+        message: str, decision: MemoryExtractionDecision, memories: tuple[ExistingMemory, ...]
+    ) -> MemoryExtractionDecision:
+        """Impide que un cambio de valor deje dos preferencias activas incompatibles."""
+        try:
+            target = resolve_preference_target(message, memories)
+        except AmbiguousPreference as error:
+            raise MemoryExtractionError(str(error)) from error
+        if target is None:
+            if decision.action == "update":
+                previous = next(m for m in memories if m.memory_id == decision.target_memory_id)
+                if not verify_preference_update(message, previous.content):
+                    raise MemoryExtractionError("La actualización no respeta la preferencia anterior.")
+            return decision
+        compatible = compare_preference_scope(message, decision.content)
+        if compatible is False:
+            raise MemoryExtractionError("La propuesta altera la preferencia solicitada.")
+        if decision.action == "update":
+            if decision.target_memory_id != target:
+                raise MemoryExtractionError("La actualización apunta a otra actividad.")
+            return decision
+        if compatible is None:
+            raise MemoryExtractionError("No se puede confirmar el alcance del cambio de idioma.")
+        return replace(
+            decision, action="update", target_memory_id=target,
+            reason="Se actualiza la preferencia de idioma de la misma actividad.",
+        )
+
+    @staticmethod
+    def _localize_reason(
+        message: str, decision: MemoryExtractionDecision
+    ) -> MemoryExtractionDecision:
+        reason = localized_reason(message, decision.reason, decision.action, decision.memory_type)
+        return replace(decision, reason=reason) if reason != decision.reason else decision
+
+    @staticmethod
+    def _align_explanation(
+        message: str, proposal: MemoryExtractionDecision, memories: tuple[ExistingMemory, ...]
+    ) -> MemoryExtractionDecision:
+        request = explanation_preference(message)
+        if request is None:
+            return proposal
+        candidates = [
+            item.memory_id for item in memories
+            if item.memory_type == "preference" and request.matches(item.content)
+        ]
+        if len(candidates) > 1:
+            raise MemoryExtractionError("Hay varias preferencias de la misma habilidad.")
+        if proposal.action == "update" and proposal.target_memory_id not in candidates:
+            raise MemoryExtractionError("La preferencia destino no coincide con la petición.")
+        language = narrative_language(message)
+        target = candidates[0] if candidates else None
+        if (target == proposal.target_memory_id and proposal.content == request.content
+                and proposal.topic == request.topic):
+            return proposal
+        if language == "en":
+            reason = ("The learner changes the language of feedback for this skill." if target
+                      else "The learner specifies a feedback language and a start date.")
+        else:
+            reason = ("La persona cambia el idioma de las explicaciones para esta habilidad." if target
+                      else "La persona indica un idioma y una fecha de inicio para las explicaciones.")
+        return replace(
+            proposal, action="update" if target else "create", target_memory_id=target,
+            content=request.content, topic=request.topic, reason=reason,
+        )
 
     def _validate_interaction(self, interaction: str) -> str:
         if not isinstance(interaction, str) or not interaction.strip():
@@ -160,11 +375,11 @@ class MemoryExtractionService:
             return decision
 
         if decision.action == "create":
-            normalized = _normalize_content(decision.content)
+            normalized = _duplicate_key(decision.content, decision.memory_type)
             for memory in existing_memories:
                 if (
                     memory.memory_type == decision.memory_type
-                    and _normalize_content(memory.content) == normalized
+                    and _duplicate_key(memory.content, memory.memory_type) == normalized
                 ):
                     return replace(
                         decision,
@@ -198,6 +413,8 @@ def parse_memory_extraction(
         raise MemoryExtractionError("La propuesta debe ser un objeto JSON.")
     if set(payload) != EXPECTED_FIELDS:
         raise MemoryExtractionError("La propuesta no contiene las claves exactas.")
+    if any(contains_credential(v) for v in payload.values() if isinstance(v, str)):
+        raise MemoryExtractionError("La propuesta contiene una posible credencial.")
 
     action = payload["action"]
     if not isinstance(action, str) or action not in MEMORY_ACTIONS:
@@ -275,6 +492,21 @@ def _normalize_content(value: str | None) -> str:
     if value is None:
         return ""
     return " ".join(value.casefold().split())
+
+
+def _duplicate_key(content: str | None, kind: str | None) -> str:
+    """Reconoce las plantillas antiguas sin duplicar la memoria al cambiar de idioma."""
+    normalized = _normalize_content(content)
+    if kind == "progress":
+        pair = re.fullmatch(rf"the learner always confuses {_CONCEPT} and {_CONCEPT}\.", normalized)
+        if pair:
+            return f"dice que siempre confunde {pair[1]} y {pair[2]}."
+    if kind == "preference":
+        language = re.fullmatch(r"the learner prefers explanations only in (english|spanish)\.", normalized)
+        if language:
+            target = "inglés" if language[1] == "english" else "español"
+            return f"prefiere explicaciones solo en {target}."
+    return normalized
 
 
 def _unique_json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:

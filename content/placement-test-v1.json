@@ -15,11 +15,11 @@
     {
       "id": "PT-02",
       "target_band": "A1",
-      "skill": "grammar",
-      "question": "I ___ coffee every morning.",
-      "options": ["drink", "drinks", "drinking", "drank"],
-      "correct_option": 0,
-      "explanation_es": "Con I, el presente simple usa la forma base: drink."
+      "skill": "comprehension",
+      "question": "Read Ben's message: 'Hi Eva. English class is on Tuesday at 10:00 in Room 4. See you there!' Where is Eva's class?",
+      "options": ["In Room 2.", "At the café.", "In Room 4.", "At the library."],
+      "correct_option": 2,
+      "explanation_es": "El mensaje dice que la clase de inglés es en Room 4."
     },
     {
       "id": "PT-03",
@@ -52,10 +52,10 @@
       "id": "PT-06",
       "target_band": "A2",
       "skill": "comprehension",
-      "question": "'Could you repeat that, please?' means:",
-      "options": ["¿Puedes repetirlo, por favor?", "¿Puedes escribirlo?", "¿Dónde está, por favor?", "¿Puedes esperar fuera?"],
-      "correct_option": 0,
-      "explanation_es": "Repeat that significa repetir eso."
+      "question": "Read Mia's message: 'Hi Leo. I can't meet at the café at 5. My class finishes late. Please wait for me outside the library at 6.' What should Leo do?",
+      "options": ["Meet Mia at the café at 5.", "Wait for Mia outside the library at 6.", "Wait for Mia inside the library at 5.", "Go to Mia's class at 6."],
+      "correct_option": 1,
+      "explanation_es": "Mia cambia la cita: pide a Leo que espere fuera de la biblioteca a las 6."
     },
     {
       "id": "PT-07",
@@ -69,11 +69,11 @@
     {
       "id": "PT-08",
       "target_band": "B1",
-      "skill": "grammar",
-      "question": "I wish I ___ speak French better.",
-      "options": ["can", "could", "will", "must"],
-      "correct_option": 1,
-      "explanation_es": "I wish I could expresa un deseo sobre una habilidad actual."
+      "skill": "comprehension",
+      "question": "At the conversation club, Maya used to listen quietly while others spoke. Last week she volunteered to welcome new members. She still sometimes searches for words, but now she starts conversations herself. What has changed about Maya?",
+      "options": ["She has stopped attending the club.", "She can speak without making mistakes.", "She only speaks when someone asks her.", "She is more willing to speak to others."],
+      "correct_option": 3,
+      "explanation_es": "Antes Maya apenas hablaba y ahora inicia conversaciones: ha ganado disposición para hablar, aunque sigue cometiendo errores."
     },
     {
       "id": "PT-09",
@@ -97,10 +97,10 @@
       "id": "PT-11",
       "target_band": "B2",
       "skill": "grammar",
-      "question": "I'd rather you ___ me tomorrow.",
-      "options": ["call", "called", "will call", "are calling"],
-      "correct_option": 1,
-      "explanation_es": "I'd rather + sujeto + pasado simple expresa preferencia sobre otra persona."
+      "question": "Choose the sentence that means the same as: 'I regret not asking for help sooner.'",
+      "options": ["I wish I had asked for help earlier.", "I wish I could ask for help now.", "I am glad I asked for help early.", "I will ask for help next time."],
+      "correct_option": 0,
+      "explanation_es": "I wish I had asked expresa arrepentimiento por una acción que no ocurrió en el pasado."
     },
     {
       "id": "PT-12",

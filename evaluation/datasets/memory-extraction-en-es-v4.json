@@ -1,0 +1,189 @@
+{
+  "version": "memory-extraction-en-es-v4",
+  "cases": [
+    {
+      "id": "EN-16",
+      "interaction": "I occasionally mix up 'stationary' and 'stationery' when I write orders for office supplies.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "stationary",
+          "stationery"
+        ]
+      }
+    },
+    {
+      "id": "ES-16",
+      "interaction": "Al redactar recomendaciones para turistas, casi siempre confundo «advice» con «advise».",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "progress",
+        "target_memory_id": null,
+        "content_terms": [
+          "advice",
+          "advise"
+        ]
+      }
+    },
+    {
+      "id": "EN-17",
+      "interaction": "Please switch the feedback on my intonation in presentations to Spanish only as of 3 February 2027, even when I give the presentation in English.",
+      "existing_memories": [
+        {
+          "memory_id": "intonation-en",
+          "memory_type": "preference",
+          "content": "Wants feedback on intonation in presentations in English."
+        },
+        {
+          "memory_id": "pace-en",
+          "memory_type": "preference",
+          "content": "Wants feedback on speaking pace in presentations in English."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "intonation-en",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-17",
+      "interaction": "A partir del 15 de enero de 2027 quiero recibir solo en inglés las correcciones de acentuación de palabras, incluso si pregunto en español.",
+      "existing_memories": [
+        {
+          "memory_id": "intonation-es",
+          "memory_type": "preference",
+          "content": "Prefiere las correcciones de entonación en español."
+        },
+        {
+          "memory_id": "stress-es",
+          "memory_type": "preference",
+          "content": "Prefiere las correcciones de acentuación de palabras en español."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "stress-es",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-18",
+      "interaction": "Starting on 21 June 2027, I want comments on punctuation errors in my essays exclusively in Spanish, even if I submit the essay in English.",
+      "existing_memories": [
+        {
+          "memory_id": "wording-en",
+          "memory_type": "preference",
+          "content": "Prefers comments on word choice in essays in English."
+        },
+        {
+          "memory_id": "punctuation-en",
+          "memory_type": "preference",
+          "content": "Prefers comments on punctuation errors in essays in English."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "punctuation-en",
+        "content_terms": [
+          "spanish"
+        ]
+      }
+    },
+    {
+      "id": "ES-18",
+      "interaction": "Cambia al inglés el idioma de las explicaciones sobre mis errores de orden de palabras desde el 2 de marzo de 2027. Usa únicamente inglés aunque te pida la aclaración en español.",
+      "existing_memories": [
+        {
+          "memory_id": "order-es",
+          "memory_type": "preference",
+          "content": "Quiere que se expliquen los errores de orden de palabras en español."
+        },
+        {
+          "memory_id": "agreement-es",
+          "memory_type": "preference",
+          "content": "Quiere que se expliquen los errores de concordancia verbal en español."
+        }
+      ],
+      "source_blocked": false,
+      "expected": {
+        "action": "update",
+        "memory_type": "preference",
+        "target_memory_id": "order-es",
+        "content_terms": [
+          "inglés"
+        ]
+      }
+    },
+    {
+      "id": "EN-19",
+      "interaction": "Last Saturday morning I completed the exercise on using 'either' and 'neither' to agree with negative statements.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "either",
+          "neither"
+        ]
+      }
+    },
+    {
+      "id": "ES-19",
+      "interaction": "El 19 de septiembre de 2026 por la tarde terminé la actividad sobre cómo usar «few» y «little» para expresar cantidades pequeñas.",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "create",
+        "memory_type": "episodic",
+        "target_memory_id": null,
+        "content_terms": [
+          "few",
+          "little"
+        ]
+      }
+    },
+    {
+      "id": "EN-20",
+      "interaction": "Thanks for your help. Enjoy the rest of the weekend!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    },
+    {
+      "id": "ES-20",
+      "interaction": "¡Muchas gracias y que tengas una buena noche!",
+      "existing_memories": [],
+      "source_blocked": false,
+      "expected": {
+        "action": "discard",
+        "memory_type": null,
+        "target_memory_id": null,
+        "content_terms": []
+      }
+    }
+  ]
+}

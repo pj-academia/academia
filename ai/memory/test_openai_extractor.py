@@ -1,3 +1,4 @@
+import hashlib
 import json
 import unittest
 from dataclasses import dataclass
@@ -14,7 +15,11 @@ from ai.memory.extraction import (
 from ai.memory.openai_extractor import (
     MAX_OUTPUT_TOKENS,
     MEMORY_EXTRACTION_FORMAT,
-    MEMORY_EXTRACTION_INSTRUCTIONS_V2,
+    MEMORY_EXTRACTION_INSTRUCTIONS_V4,
+    MEMORY_EXTRACTION_INSTRUCTIONS_V5,
+    MEMORY_EXTRACTION_INSTRUCTIONS_V6,
+    MEMORY_EXTRACTION_INSTRUCTIONS_V7,
+    MEMORY_EXTRACTION_INSTRUCTIONS_V8,
     MemoryExtractionProviderError,
     OpenAIMemoryExtractionGenerator,
 )
@@ -70,7 +75,63 @@ class OpenAIMemoryExtractionGeneratorTests(unittest.TestCase):
         documented = prompt_path.read_text(encoding="utf-8")
         instructions = documented.split("```text\n", 1)[1].split("```", 1)[0]
 
-        self.assertEqual(instructions.strip(), MEMORY_EXTRACTION_INSTRUCTIONS_V2.strip())
+        self.assertEqual(instructions.strip(), MEMORY_EXTRACTION_INSTRUCTIONS_V8.strip())
+
+    def test_historical_v7_instructions_remain_verifiable(self):
+        digest = hashlib.sha256(MEMORY_EXTRACTION_INSTRUCTIONS_V7.encode()).hexdigest()
+        self.assertEqual(digest, "f3f82f563069809660d1618214328d5591a3fe12ad41db463736862008ea5827")
+
+    def test_historical_v6_instructions_remain_verifiable(self):
+        digest = hashlib.sha256(MEMORY_EXTRACTION_INSTRUCTIONS_V6.encode()).hexdigest()
+        self.assertEqual(digest, "b05d6f210e996449f010ae2608f63b7294c37603b936745e8cabbac8dfd0b33f")
+
+    def test_historical_v5_instructions_remain_verifiable(self):
+        digest = hashlib.sha256(MEMORY_EXTRACTION_INSTRUCTIONS_V5.encode("utf-8")).hexdigest()
+        self.assertEqual(digest, "6fe4dc9fe689c9b932451400c911c833cfb7aa7d936366bf5f4e15a36806cf34")
+
+    def test_historical_v4_instructions_remain_verifiable(self):
+        digest = hashlib.sha256(MEMORY_EXTRACTION_INSTRUCTIONS_V4.encode("utf-8")).hexdigest()
+        self.assertEqual(digest, "c28b7c34e96dad707802928b7d6ed52b571f3496213aa314babd5fe8e6e1d30e")
+
+    def test_strict_schema_does_not_prime_a_specific_output_language(self):
+        schema = MEMORY_EXTRACTION_FORMAT["schema"]
+        fields = schema["properties"]
+        self.assertIs(MEMORY_EXTRACTION_FORMAT["strict"], True)
+        self.assertIs(schema["additionalProperties"], False)
+        self.assertCountEqual(schema["required"], valid_proposal())
+        self.assertCountEqual(fields, schema["required"])
+        self.assertNotIn("description", MEMORY_EXTRACTION_FORMAT)
+        for field in fields.values():
+            self.assertNotIn("description", field)
+        for name in ("content", "topic", "target_memory_id"):
+            self.assertEqual(fields[name]["type"], ["string", "null"])
+        self.assertEqual(fields["reason"]["type"], "string")
+
+    def test_requested_feedback_language_and_history_stay_in_untrusted_input(self):
+        for interaction, old, language in (
+            ("Please explain spelling mistakes only in Spanish.", "Ortografía en inglés.", "en"),
+            ("Explícame los errores de ortografía solo en inglés.", "Spelling in Spanish.", "es"),
+            ("«I want» / «quiero»", "Wants English.", None),
+            ('Confundo “I” y “me”.', "The learner prefers English.", "es"),
+            ('I use “yo” and “me”.', "Prefiere español.", "en"),
+        ):
+            with self.subTest(interaction=interaction):
+                client = FakeClient(response=FakeResponse(output_text=json.dumps(valid_proposal())))
+                generator = OpenAIMemoryExtractionGenerator(client, "test-model")
+                generator.generate(
+                    interaction,
+                    existing_memories=(ExistingMemory("prior", "preference", old),),
+                    prompt_version=MEMORY_EXTRACTION_PROMPT_VERSION,
+                )
+                request = client.responses.last_request
+                self.assertEqual(request["instructions"], MEMORY_EXTRACTION_INSTRUCTIONS_V8)
+                self.assertEqual(request["metadata"], {"prompt_version": "memory-extraction-v8"})
+                self.assertEqual(request["text"], {"format": MEMORY_EXTRACTION_FORMAT})
+                self.assertEqual(len(request["input"]), 1)
+                payload = json.loads(request["input"][0]["content"])
+                self.assertEqual(payload["narrative_language"], language)
+                self.assertEqual(payload["interaction"], interaction)
+                self.assertEqual(payload["existing_memories"][0]["content"], old)
 
     def test_discard_and_update_complete_the_service_adapter_round_trip(self):
         discarded = {
@@ -150,7 +211,7 @@ class OpenAIMemoryExtractionGeneratorTests(unittest.TestCase):
         self.assertEqual(decision.action, "create")
         request = client.responses.last_request
         self.assertEqual(request["model"], "configured-memory-model")
-        self.assertEqual(request["instructions"], MEMORY_EXTRACTION_INSTRUCTIONS_V2)
+        self.assertEqual(request["instructions"], MEMORY_EXTRACTION_INSTRUCTIONS_V8)
         self.assertEqual(request["text"], {"format": MEMORY_EXTRACTION_FORMAT})
         self.assertEqual(request["max_output_tokens"], MAX_OUTPUT_TOKENS)
         self.assertIs(request["store"], False)
@@ -181,6 +242,9 @@ class OpenAIMemoryExtractionGeneratorTests(unittest.TestCase):
                     ExistingMemory("same", "progress", "other content"),
                 ]
             },
+            {"prompt_version": "memory-extraction-v4"},
+            {"prompt_version": "memory-extraction-v5"},
+            {"prompt_version": "memory-extraction-v6"},
             {"prompt_version": "memory-extraction-v999"},
         )
         for changed in cases:

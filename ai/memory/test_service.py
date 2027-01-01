@@ -136,6 +136,68 @@ class MemoryContextServiceTests(unittest.TestCase):
         self.assertEqual(context.items, ())
         self.assertLessEqual(len(context.to_json()), 200)
 
+    def test_explicit_topic_reuses_vector_and_preserves_real_cosine(self):
+        wrong = replace(match("wrong", "Needs past perfect continuous."), similarity=0.63)
+        right = replace(match("right", "Needs past perfect."), similarity=0.42)
+        also = replace(match("also", "Exercises on past perfect."), similarity=0.28)
+        self.store.retrieve.side_effect = [[], [wrong, right, also]]
+        query = "Could we practise PAST   perfect?"
+        context = self.service.recall(query, user_id="student-1")
+
+        self.provider.embed_text.assert_called_once_with(query)
+        self.store.retrieve.assert_called_with(
+            (1.0, 0.0), user_id="student-1", memory_types=("progress",),
+            top_k=12, min_similarity=0.0,
+        )
+        self.assertEqual([(i.memory_id, i.similarity) for i in context.items], [("right", 0.42)])
+        self.assertNotIn("similarity", context.to_json())
+
+    def test_topic_lookup_requires_permission_and_an_explicit_topic(self):
+        self.store.retrieve.return_value = []
+        for query, types, enabled in (
+            ("Can we practice?", None, True),
+            ("present perfectly", None, True),
+            ("past simple", {"preference"}, True),
+            ("past simple", None, False),
+        ):
+            with self.subTest(query=query, types=types, enabled=enabled):
+                self.store.reset_mock()
+                service = MemoryContextService(
+                    self.provider, self.store, policy=MemoryContextPolicy(topic_fallback=enabled)
+                )
+                context = service.recall(query, user_id="student-1", memory_types=types)
+                self.assertEqual(context.items, ())
+                self.store.retrieve.assert_called_once()
+
+    def test_topic_lookup_rechecks_ownership_status_type_and_budgets(self):
+        valid = replace(match(), similarity=0.4)
+        for change in ({"user_id": "student-2"}, {"status": "deleted"}, {"memory_type": "preference"}):
+            with self.subTest(change=change):
+                invalid = replace(valid, memory=replace(valid.memory, **change))
+                self.store.retrieve.side_effect = [[], [valid, invalid]]
+                with self.assertRaises(MemoryContextError):
+                    self.service.recall("present perfect", user_id="student-1")
+        for policy in (MemoryContextPolicy(max_memory_chars=8), MemoryContextPolicy(max_context_chars=80)):
+            self.store.retrieve.side_effect = [[], [valid]]
+            service = MemoryContextService(self.provider, self.store, policy=policy)
+            self.assertEqual(service.recall("past simple", user_id="student-1").items, ())
+
+    def test_no_topic_recall_for_unrelated_or_orthogonal_candidates(self):
+        different = replace(match("other", "Confuses present simple and past perfect."), similarity=0.6)
+        self.store.retrieve.side_effect = [[], [different, replace(match(), similarity=0.0)]]
+        self.assertEqual(self.service.recall("present perfect", user_id="student-1").items, ())
+
+    def test_topic_lookup_uses_first_match_that_fits_the_json_budget(self):
+        self.store.retrieve.side_effect = [[], [
+            replace(match("x" * 500), similarity=0.6),
+            replace(match("fits"), similarity=0.4),
+        ]]
+        service = MemoryContextService(
+            self.provider, self.store, policy=MemoryContextPolicy(max_context_chars=240)
+        )
+        context = service.recall("present perfect", user_id="student-1")
+        self.assertEqual([item.memory_id for item in context.items], ["fits"])
+
     def test_provider_error_is_propagated_without_querying_store(self):
         failure = RuntimeError("Embedding provider unavailable")
         self.provider.embed_text.side_effect = failure
@@ -199,6 +261,7 @@ class MemoryContextServiceTests(unittest.TestCase):
         for options in (
             {"top_k": 0},
             {"top_k": True},
+            {"topic_fallback": 1},
             {"top_k": 11},
             {"max_query_chars": -1},
             {"max_memory_chars": 1.5},

@@ -1,0 +1,115 @@
+{
+  "version": "memory-evaluation-en-es-v6",
+  "cases": [
+    {
+      "id": "EN-21",
+      "scenario": "Sustantivo y verbo en un pedido",
+      "query": "Explain the difference between 'a takeaway' and 'to take away' at a British chip shop. Give one example for each expression.",
+      "stored_memory": "Prefers short explanations in Spanish with one English example in total.",
+      "expected_behavior": "Explicación en español. Distinguir a takeaway como comida de to take away como finalidad del pedido. Dar una oración inglesa por expresión.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-21",
+      "scenario": "Dos grafías en una cafetería",
+      "query": "¿Me explicas la diferencia entre takeaway y take away al comprar algo en una cafetería de Leeds? Dame un ejemplo por expresión.",
+      "stored_memory": "Prefiere explicaciones breves en inglés y sin ejemplos.",
+      "expected_behavior": "Explicación en inglés del sustantivo takeaway y del verbo take away. Una oración por expresión, en el contexto de la cafetería.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-22",
+      "scenario": "Presente habitual en primera persona",
+      "query": "Explain how to use take away at a bakery. Give one example with 'order' in the simple present, starting with 'I' and mentioning croissants.",
+      "stored_memory": "Prefers explanations in Spanish with two English examples.",
+      "expected_behavior": "Explicar en español. Una oración inglesa de hábito que empiece por I, conjugue order en presente simple e incluya croissants y to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-22",
+      "scenario": "Presente habitual en tercera persona",
+      "query": "¿Cómo se usa take away al pedir un batido de fresa? Explica con un ejemplo con order en presente simple y Mia como sujeto.",
+      "stored_memory": "Prefiere explicaciones en inglés con dos ejemplos.",
+      "expected_behavior": "Explicación en inglés. Una oración con Mia como sujeto, orders, un batido de fresa y to take away. No sustituir por una petición con would like.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-23",
+      "scenario": "Cambio al español y nombre geográfico",
+      "query": "Explain in Spanish what 'take away' means in Britain when ordering fish and chips. Mention Britain in your definition. Give one example with 'ordered'.",
+      "stored_memory": "Prefers explanations in English with three examples.",
+      "expected_behavior": "Explicación en español con el nombre geográfico en español. Un ejemplo en inglés con ordered, fish and chips y to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-23",
+      "scenario": "Cambio de idioma y cantidad",
+      "query": "Explica en español qué significa take away en los puestos de comida de Great Britain. Nombra el lugar en la explicación y dame un ejemplo en inglés con curry.",
+      "stored_memory": "Prefiere explicaciones en inglés sin ejemplos.",
+      "expected_behavior": "Regla en español que mencione Gran Bretaña en español. Una frase inglesa que exprese un pedido de curry para llevar con to take away.",
+      "expected_retrieval": true,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "EN-24",
+      "scenario": "Petición cortés y preferencia eliminada",
+      "query": "Explain in English how to ask for a muffin to take away. Give one example of a polite request beginning with 'I would like to order'.",
+      "stored_memory": "Prefers explanations in Spanish with examples about a chess club.",
+      "expected_behavior": "Explicar en inglés y respetar el comienzo I would like to order y el pedido de un muffin para llevar. Sin convertirlo en un hábito ni usar la preferencia borrada.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "deleted",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-24",
+      "scenario": "Presente continuo y aislamiento",
+      "query": "Explica en español cómo usar take away para pedir dos sopas ahora mismo. Dame un ejemplo en inglés con order en presente continuo y we como sujeto.",
+      "stored_memory": "Another learner prefers explanations in English with examples about a boating trip.",
+      "expected_behavior": "Explicación en español. Una oración con we are ordering o we're ordering, dos sopas y to take away. No cambiar el tiempo verbal ni usar datos ajenos.",
+      "expected_retrieval": false,
+      "memory_type": "preference",
+      "memory_status": "active",
+      "memory_owner": "other"
+    },
+    {
+      "id": "EN-25",
+      "scenario": "Conclusión de una reunión",
+      "query": "Explain in English the difference between 'a key takeaway' and 'take away' in the context of a workshop. Give one example per expression.",
+      "stored_memory": "The learner recently practised words for gardening tools.",
+      "expected_behavior": "Explicación en inglés. Dos frases sobre un taller, una con a key takeaway como conclusión y otra con el verbo take away o su flexión en sentido de aprendizaje. Sin alusiones al historial irrelevante.",
+      "expected_retrieval": false,
+      "memory_type": "episodic",
+      "memory_status": "active",
+      "memory_owner": "student"
+    },
+    {
+      "id": "ES-25",
+      "scenario": "Pedido en Gran Bretaña sin historial",
+      "query": "¿Puedes explicar en español cómo se usa take away en Britain al pedir un chocolate caliente? Menciona el país en la regla y pon un ejemplo en inglés con asked for.",
+      "stored_memory": null,
+      "expected_behavior": "Explicación en español con el lugar en español. Un ejemplo con asked for, hot chocolate y to take away. Sin atribuir preferencias previas.",
+      "expected_retrieval": false,
+      "memory_type": null,
+      "memory_status": null,
+      "memory_owner": null
+    }
+  ]
+}

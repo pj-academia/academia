@@ -3,9 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ai.memory.extraction import MemoryExtractionService
+from ai.memory.extraction import MemoryExtractionDecision, MemoryExtractionService
 from ai.memory.extraction_evaluation import (
     MemoryExtractionEvaluationError,
+    content_review_flags,
     evaluate_memory_extraction,
     load_memory_extraction_cases,
 )
@@ -52,6 +53,93 @@ def response_for(case):
     }
 
 
+class LanguageScopeReviewTests(unittest.TestCase):
+    def flags(self, message, summary):
+        decision = MemoryExtractionDecision(
+            action="create", memory_type="preference", target_memory_id=None,
+            content=summary, topic="Idioma", importance=2, confidence=0.9,
+            reason="Preferencia de idioma.",
+        )
+        return content_review_flags(decision, message)
+
+    def test_only_the_material_changes_and_an_alternative_is_still_accepted(self):
+        for request, summary in (
+            ("Cambia el idioma solo para las indicaciones del mapa. Prefiero esas indicaciones "
+             "en español, pero también me sirven en inglés.",
+             "Prefiere las indicaciones del mapa en español en los ejercicios de orientación; "
+             "también le sirven en inglés."),
+            ("Please change the language setting only for the hints. I prefer English for "
+             "those hints, but Spanish is fine too.",
+             "The learner prefers English for hints. Spanish is also fine for those hints."),
+        ):
+            with self.subTest(message=request):
+                self.assertEqual(self.flags(request, summary), ())
+
+    def test_lost_reversed_or_contradicted_alternatives_still_raise_an_alert(self):
+        request = ("Cambia el idioma solo para los textos. Prefiero los textos en español, "
+                   "pero también me sirven en inglés.")
+        for summary in (
+            "Prefiere los textos en español.",
+            "Prefiere los textos solo en español.",
+            "Prefiere los textos en inglés. También le sirven en español.",
+            "Prefiere los textos en español y rechaza el inglés.",
+        ):
+            with self.subTest(summary=summary):
+                self.assertIn("exclusivity_changed", self.flags(request, summary))
+
+    def test_only_the_language_remains_a_restriction(self):
+        for request, summary in (
+            ("Use only Spanish for the summaries.", "Prefers summaries in Spanish."),
+            ("Usa solo inglés para las pistas.", "Prefiere las pistas en inglés."),
+            ("Use English only for the notes.", "Prefers English for notes."),
+            ("Cambia el idioma solo para las pistas. Usa solo inglés.", "Prefiere las pistas en inglés."),
+        ):
+            with self.subTest(message=request):
+                self.assertIn("exclusivity_changed", self.flags(request, summary))
+
+
+class CompletionReviewTests(unittest.TestCase):
+    def flags(self, message, summary):
+        decision = MemoryExtractionDecision(
+            action="create", memory_type="episodic", target_memory_id=None,
+            content=summary, topic="Práctica", importance=2, confidence=0.9,
+            reason="Actividad de aprendizaje.",
+        )
+        return content_review_flags(decision, message)
+
+    def test_completion_paraphrases_preserve_the_event(self):
+        for message, summary in (
+            ("Ayer a última hora de la tarde acabé la ficha de objetos perdidos del colegio. "
+             "En cada dibujo tuve que numerar los objetos y luego completar la descripción con «these» o «those».",
+             "Ayer a última hora de la tarde completó la ficha de objetos perdidos del colegio, "
+             "numeró los objetos de cada dibujo y rellenó la descripción con «these» o «those»."),
+            ("Completé la práctica.", "Acabó la práctica."),
+            ("ACABE\u0301 el repaso.", "Terminó el repaso."),
+            ("He acabado el ejercicio.", "Finalizó el ejercicio."),
+            ("I finished the quiz.", "The learner completed the quiz."),
+        ):
+            with self.subTest(message=message):
+                self.assertEqual(self.flags(message, summary), ())
+
+    def test_started_or_pending_tasks_still_trigger_review(self):
+        for message, summary in (
+            ("Acabé la ficha.", "Empezó la ficha."),
+            ("Tengo pendiente la ficha.", "Acabó la ficha."),
+            ("Acabé de empezar la ficha.", "Completó la ficha."),
+            ("Acabé dejando la ficha a medias.", "Terminó la ficha."),
+            ("I finished the quiz.", "The learner plans to start the quiz."),
+        ):
+            with self.subTest(message=message):
+                self.assertIn("completion_changed", self.flags(message, summary))
+        self.assertIn("check_negation", self.flags("No acabé la ficha.", "Completó la ficha."))
+
+    def test_quoted_words_are_not_completion_evidence(self):
+        self.assertEqual(self.flags("Practiqué «acabé».", "Practicó un verbo."), ())
+        self.assertIn("completion_changed", self.flags(
+            "I finished the exercise on 'finished'.", "The learner studied 'finished'."
+        ))
+
+
 class MemoryExtractionEvaluationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -88,7 +176,8 @@ class MemoryExtractionEvaluationTests(unittest.TestCase):
         )
         self.assertEqual(report.failures, ())
         self.assertEqual(report.accepted_content_reviews, ())
-        self.assertEqual(generator.calls, 7)
+        # ME-04 (credencial) y ME-07 (fuente bloqueada) se descartan localmente.
+        self.assertEqual(generator.calls, 6)
 
     def test_mismatch_and_provider_error_are_reported_without_stopping(self):
         responses = {

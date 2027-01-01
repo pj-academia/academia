@@ -54,7 +54,7 @@ class TutorEvaluationRecordTests(unittest.TestCase):
         serialized = record.to_json()
         self.assertEqual(payload["memory_ids"], ["memory-1"])
         self.assertEqual(payload["model"], "configured-chat-model")
-        self.assertEqual(payload["prompt_version"], "tutor-system-v2")
+        self.assertEqual(payload["prompt_version"], "tutor-system-v12")
         self.assertEqual(payload["latency_ms"], 125.5)
         self.assertEqual(
             payload["output_sha256"],
