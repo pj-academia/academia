@@ -1,6 +1,6 @@
 # Academia IA · Tutor de inglés con memoria educativa
 
-[Leer el capítulo en PDF](Memoria-IA-Jupiter.pdf) · Proyecto Júpiter · Aportación de TONIRUIZ1982 · Evaluación humana en curso
+[Memoria individual final (Word)](Memoria-IA-Jupiter-Individual.docx) · [PDF](Memoria-IA-Jupiter-Individual.pdf) · [Capítulo técnico con diagramas](Memoria-IA-Jupiter.pdf) · Aportación de TONIRUIZ1982 · Evaluación humana en curso
 
 ## 1. Un tutor que retoma la práctica de inglés
 
